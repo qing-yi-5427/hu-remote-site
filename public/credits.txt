@@ -1,0 +1,14 @@
+互 · 展示站素材与许可
+
+React Bits · Copyright (c) 2025 David Haz
+本网站使用原样引入的 FadeContent 和 SpotlightCard。来源为 DavidHDev/react-bits 官方仓库固定提交 4731fcb3ae0d5bf760ff989c5dd12b7fc4520241。
+提交：https://github.com/DavidHDev/react-bits/tree/4731fcb3ae0d5bf760ff989c5dd12b7fc4520241
+许可证：licenses/react-bits.md（该提交的 MIT 条款与 Commons Clause 限制）
+
+React 运行时 MIT 许可见 licenses/react.txt、licenses/react-dom.txt 和 licenses/scheduler.txt。
+
+连接首页和更新设置截图取自 0.2.4 的简体中文 Windows 界面。地址和账户信息均为空。
+高性能会话设置和原屏查看器截图保留 0.2.1 的测试界面。会话设置使用本机回环地址，原屏查看器展示本机回环连接中的合成测试画面。
+
+性能数据来自 0.2.0 Windows x64 的实机测试记录：三分钟 4K 合成办公滚动样本、十分钟主动办公样本、十分钟无输入样本。三分钟图表采用 Windows 画布观察到的每秒完整帧数。
+测试脚本：https://github.com/qing-yi-5427/hu-remote/blob/main/qa/hp_workload.py
