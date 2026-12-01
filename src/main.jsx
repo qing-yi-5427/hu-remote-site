@@ -119,7 +119,7 @@ function Hero({ onPreview }) {
         <Download />
         <a className="text-action" href="#setup">查看连接步骤<span aria-hidden="true">↘</span></a>
       </div>
-      <p className="hero-note">Windows x64 · 0.2.4 · 单个 EXE，无需安装</p>
+      <p className="hero-note">Windows x64 · 单个 EXE，无需安装</p>
     </div>
     <div className="hero-visual">
       <span className="stage-light" aria-hidden="true" />
@@ -173,7 +173,7 @@ function Modes({ onPreview }) {
 
 function Performance({ reduced }) {
   const [position, setPosition] = useState(0);
-  const summary = <div className="big-stat"><strong>59.62</strong><span>FPS</span></div>;
+  const summary = <div className="big-stat"><strong>52.79</strong><span>FPS</span></div>;
 
   function selectChartSecond(event) {
     const bounds = event.currentTarget.getBoundingClientRect();
@@ -186,32 +186,32 @@ function Performance({ reduced }) {
       <div className="measure-copy">
         <h2 id="performance-heading">4K 屏幕共享实测</h2>
         {reduced ? summary : <FadeContent duration={600} initialOpacity={0.72}>{summary}</FadeContent>}
-        <p>0.2.0 Windows x64 局域网实机样本。Mac 以 3840 × 2160、H.264 输出三分钟合成办公滚动内容，按 Windows 画布上可见的完整画面计数。</p>
+        <p>12 月 1 日局域网实测。Mac 以 3840 × 2160、H.264 传输办公滚动画面，连续 30 秒统计 Windows 窗口实际显示的不同源帧。</p>
         <div className="measure-detail">
-          <dl><dt>帧间隔 P95</dt><dd>20.6 ms</dd></dl>
-          <dl><dt>未观察到的源帧</dt><dd>68 帧</dd></dl>
+          <dl><dt>帧间隔 P95</dt><dd>25.0 ms</dd></dl>
+          <dl><dt>未观察到的源帧</dt><dd>215 帧</dd></dl>
         </div>
       </div>
       <div className="plot-panel">
-        <div className="plot-labels"><div><h3>逐秒可见帧数</h3><p>三分钟办公滚动 · 57–61 帧/秒</p></div>
+        <div className="plot-labels"><div><h3>逐秒可见帧数</h3><p>30 秒办公滚动 · 52–54 帧/秒</p></div>
           <output className="plot-value" htmlFor="seconds">第 {position + 1} 秒 <strong>{frames[position]} 帧</strong></output></div>
         <div className="plot-area" aria-hidden="true">
-          <div className="plot-scale"><span>62</span><span>60</span><span>58</span><span>56</span></div>
+          <div className="plot-scale"><span>56</span><span>54</span><span>52</span><span>50</span></div>
           <div className="plot-bars" onPointerDown={selectChartSecond}>
             {frames.map((frame, i) => <i key={i} className={i === position ? 'is-selected' : undefined}
-              style={{ height: `${(frame - 56) * 100 / 6}%` }} />)}
+              style={{ height: `${(frame - 50) * 100 / 6}%` }} />)}
           </div>
         </div>
         <label className="sr-only" htmlFor="seconds">选择要查看的测试秒数</label>
         <input id="seconds" className="plot-slider" type="range" min="1" max={frames.length} value={position + 1}
           aria-valuetext={`第 ${position + 1} 秒，${frames[position]} 帧`}
           onChange={(event) => setPosition(Number(event.target.value) - 1)} />
-        <div className="plot-time" aria-hidden="true"><span>00:01</span><span>01:00</span><span>02:00</span><span>03:00</span></div>
+        <div className="plot-time" aria-hidden="true"><span>00:01</span><span>00:10</span><span>00:20</span><span>00:30</span></div>
         <details className="measure-note">
-          <summary>测试条件与持续运行限制</summary>
-          <p>0.2.0 Windows x64 发布版在 Mac 局域网环境中进行了十分钟主动办公测试，平均每秒观察到 59.72 个完整画面，最长画面间隔 40.7 ms。20 次 Mac 选行均确认了视频回显。</p>
-          <p>另一轮十分钟无输入测试在末段定格约 12.44 秒，末次采样时 Mac 报告已锁定。</p>
-          <p><a href={`${repository}/blob/main/qa/hp_workload.py`}>查看测试脚本</a></p>
+          <summary>测试条件与统计口径</summary>
+          <p>样本取自 2026 年 12 月 1 日的 4K 虚拟屏会话。Windows 端采集应用的合成窗口，按画面中的 Mac 源帧编号去重。</p>
+          <p>共观察到 1,585 个不同源帧，最长更新间隔为 37.5 ms。柱状图覆盖前 30 个完整秒。</p>
+          <p><a href={`${repository}/blob/d51170ecda0408f3e9b62865bde0546d19d04e94/qa/hp_presented_office.py`}>查看测试脚本</a></p>
         </details>
       </div>
     </div>

@@ -10,5 +10,5 @@ React 运行时 MIT 许可见 licenses/react.txt、licenses/react-dom.txt 和 li
 连接首页和更新设置截图取自 0.2.4 的简体中文 Windows 界面。地址和账户信息均为空。
 高性能会话设置和原屏查看器截图保留 0.2.1 的测试界面。会话设置使用本机回环地址，原屏查看器展示本机回环连接中的合成测试画面。
 
-性能数据来自 0.2.0 Windows x64 的实机测试记录：三分钟 4K 合成办公滚动样本、十分钟主动办公样本、十分钟无输入样本。三分钟图表采用 Windows 画布观察到的每秒完整帧数。
-测试脚本：https://github.com/qing-yi-5427/hu-remote/blob/main/qa/hp_workload.py
+性能数据来自 2026 年 12 月 1 日的局域网 4K 办公滚动实测。逐秒图依据 Windows 合成窗口中观察到的不同源帧统计。
+测试脚本：https://github.com/qing-yi-5427/hu-remote/blob/d51170ecda0408f3e9b62865bde0546d19d04e94/qa/hp_presented_office.py
