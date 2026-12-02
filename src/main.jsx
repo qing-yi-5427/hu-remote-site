@@ -2,37 +2,39 @@ import { useEffect, useRef, useState } from 'react';
 import FadeContent from './vendor/react-bits/FadeContent/FadeContent.jsx';
 import SpotlightCard from './vendor/react-bits/SpotlightCard/SpotlightCard.jsx';
 import frames from './frames.json';
+import { version } from '../package.json';
 import './style.css';
 
 const repository = 'https://github.com/qing-yi-5427/hu-remote';
 const windowsDownload = `${repository}/releases/latest/download/hu-remote.exe`;
+const screenshotDirectory = `./screenshots/${version}`;
 
 const connectionImage = {
-  image: 'connect.png', width: 1110, height: 795, caption: '「互」的连接首页',
+  image: 'connect.png', width: 1260, height: 870, caption: '「互」的连接首页',
   alt: '「互」的 Windows 连接首页，可选择虚拟屏或 Mac 原屏，地址、账号和密码均为空白',
 };
 
-const settingsImage = {
-  image: 'settings.png', width: 1110, height: 795, caption: '「互」的设置页',
-  alt: '「互」设置页显示当前版本 0.2.4 和检查更新按钮',
+const updateImage = {
+  image: 'update.png', width: 1260, height: 870, caption: '从连接首页左下角检查更新',
+  alt: '连接首页的更新区域显示当前版本 0.2.13 和检查结果',
 };
 
 const modes = [
   {
     id: 'virtual', label: '高性能虚拟屏',
-    body: '选择「随窗口创建虚拟屏」，Mac 会创建一块独立显示器，分辨率随 Windows 查看窗口变化。也可选择固定 4K（3840 × 2160），以 60 Hz 为目标。',
-    detail: '需要支持高性能屏幕共享的 Apple 芯片 Mac、可达的媒体 UDP 端口，以及 Windows 上的 Microsoft Edge WebView2 Runtime。',
+    body: 'Mac 会为这次连接创建独立桌面。默认「清晰优先（自动）」会按 Windows 窗口大小和缩放调整画面。选「固定窗口尺寸」可指定画面区，例如 2560 × 1440 像素，标题栏另算。',
+    detail: '支持固定 4K 桌面、全屏和置顶小窗。切换小窗时保留 Mac 端画面。需要配备 Apple 芯片、运行 macOS 14 或更高版本的 Mac。',
     image: 'virtual.png', width: 1680, height: 1080,
-    alt: '「互」的会话设置窗口，包含登录方式、会话与虚拟屏尺寸选项',
-    caption: '高级查看器 · 虚拟屏会话设置',
+    alt: '高性能查看器中展开的工具菜单，包含发送文件、接收文件和剪贴板',
+    caption: '虚拟屏查看器 · 会话工具（演示画面）',
   },
   {
     id: 'original', label: 'Mac 原屏',
     body: '选择「使用 Mac 原屏」，在 Windows 上操作 Mac 现有的桌面并保留其分辨率。画面可以适配窗口，也可以按 1∶1 查看并按住 Alt 拖动。',
     detail: '原屏使用 Windows 原生查看器。网络限制了高性能会话时，可从首页选择「兼容连接」。',
     image: 'original.png', width: 1500, height: 975,
-    alt: '「互」的原屏查看器工具栏，显示测试用本机回环地址和合成渐变画面',
-    caption: '原生查看器 · 测试画面',
+    alt: 'Mac 原屏查看器显示「演示 Mac」的项目看板，工具栏上可见「仅查看」和「适应窗口」',
+    caption: 'Mac 原屏查看器 · 适应窗口（演示画面）',
   },
 ];
 
@@ -61,10 +63,17 @@ function Wordmark() {
   </a>;
 }
 
+function GitHubMark() {
+  // GitHub’s official mark-github-24 from Primer Octicons.
+  return <svg className="github-mark" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+    <path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943" />
+  </svg>;
+}
+
 function Screenshot({ image, onPreview, hero = false }) {
   return <button className="shot-button" type="button" aria-label={`放大查看${image.caption}`}
     onClick={(event) => onPreview(image, event.currentTarget)}>
-    <img className={hero ? 'hero-shot' : undefined} src={`./screenshots/${image.image}`}
+    <img className={hero ? 'hero-shot' : undefined} src={`${screenshotDirectory}/${image.image}`}
       width={image.width} height={image.height} alt={image.alt}
       loading={hero ? 'eager' : 'lazy'} fetchPriority={hero ? 'high' : 'auto'} />
     <span className="shot-expand" aria-hidden="true">放大 ↗</span>
@@ -99,7 +108,7 @@ function ImagePreview({ image, onClose }) {
       </div>
     </div>
     <div className="preview-scroll" role="region" aria-label={actualSize ? '截图区域，可滚动' : '截图区域'} tabIndex={actualSize ? 0 : -1}>
-      <img className={actualSize ? 'preview-original' : undefined} src={`./screenshots/${image.image}`}
+      <img className={actualSize ? 'preview-original' : undefined} src={`${screenshotDirectory}/${image.image}`}
         width={image.width} height={image.height} alt={image.alt} />
     </div>
   </dialog>;
@@ -186,7 +195,7 @@ function Performance({ reduced }) {
       <div className="measure-copy">
         <h2 id="performance-heading">4K 屏幕共享实测</h2>
         {reduced ? summary : <FadeContent duration={600} initialOpacity={0.72}>{summary}</FadeContent>}
-        <p>12 月 1 日局域网实测。Mac 以 3840 × 2160、H.264 传输办公滚动画面，连续 30 秒统计 Windows 窗口实际显示的不同源帧。</p>
+        <p>12 月 1 日使用 0.2.6 在局域网实测。Mac 以 3840 × 2160、H.264 传输办公滚动画面，连续 30 秒统计 Windows 窗口实际显示的不同源帧。</p>
         <div className="measure-detail">
           <dl><dt>帧间隔 P95</dt><dd>25.0 ms</dd></dl>
           <dl><dt>未观察到的源帧</dt><dd>215 帧</dd></dl>
@@ -224,7 +233,7 @@ function Start() {
     <ol className="steps">
       <li><div><h3>在 Mac 开启系统自带的屏幕共享</h3><p>打开「系统设置 → 通用 → 共享」，启用「屏幕共享」或已配置的「远程管理」，允许你要使用的账户访问。Mac 端无需安装「互」。</p></div></li>
       <li><div><h3>在 Windows 打开 hu-remote.exe</h3><p>下载单个 EXE，放在固定文件夹后双击。将 Windows 和 Mac 接入同一局域网。</p></div></li>
-      <li><div><h3>输入 Mac 地址并连接</h3><p>输入 Mac 的 IP 地址或主机名，以及账户和密码。也可点「查找设备」，从局域网搜索结果中选择，再选虚拟屏或 Mac 原屏。</p></div></li>
+      <li><div><h3>选择 Mac 并连接</h3><p>点「查找设备」或手动输入 Mac 地址，选择显示方式，再用 Mac 账户登录。保存后，下次可从「已保存」直接连接。</p></div></li>
     </ol>
   </section>;
 }
@@ -240,13 +249,13 @@ function Tools({ onPreview }) {
           <p>会话工具的「剪贴板」支持文字和图片，也可以在文字面板中输入或读取内容。</p>
         </article>
         <article>
-          <h3>在「设置」检查更新</h3>
-          <p>主页「设置」显示当前版本。点「检查更新」，发现新版时选「立即更新」，下载并校验完成后程序会重新启动。首次从 0.2.3 或更早版本升级，请重新下载 EXE。</p>
+          <h3>从首页检查更新</h3>
+          <p>在连接首页点「检查更新」。发现新版时点「立即更新」，程序会下载并校验文件，替换后自动重启。</p>
         </article>
       </div>
       <figure className="tool-image">
-        <Screenshot image={settingsImage} onPreview={onPreview} />
-        <figcaption>0.2.4 的设置页</figcaption>
+        <Screenshot image={updateImage} onPreview={onPreview} />
+        <figcaption>{updateImage.caption}</figcaption>
       </figure>
     </div>
   </section>;
@@ -273,7 +282,10 @@ export function App() {
     <header className="site-header" id="top">
       <div className="layout site-nav">
         <Wordmark />
-        <nav aria-label="页面导航"><a href="#setup">连接指南</a><a href="#modes">显示模式</a><a href="#performance">性能实测</a></nav>
+        <nav aria-label="页面导航">
+          <a href="#setup">连接指南</a><a href="#modes">显示模式</a><a href="#performance">性能实测</a>
+          <a className="nav-github" href={repository} aria-label="在 GitHub 查看源码"><GitHubMark /></a>
+        </nav>
         <a className="button nav-download" href={windowsDownload}>下载 <span aria-hidden="true">↓</span></a>
       </div>
     </header>
@@ -286,7 +298,7 @@ export function App() {
       <section className="layout download-wrap" id="download" aria-labelledby="download-heading">
         <div className="download-panel">
           <div><h2 id="download-heading">下载「互」</h2><p>hu-remote.exe · Windows x64</p></div>
-          <div className="download-actions"><Download /><a className="button button-secondary" href={repository}>查看源码 <span className="arrow" aria-hidden="true">↗</span></a></div>
+          <div className="download-actions"><Download /><a className="button button-secondary" href={repository}><GitHubMark />查看源码</a></div>
         </div>
       </section>
     </main>

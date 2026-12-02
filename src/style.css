@@ -45,6 +45,12 @@ main:focus { outline: none; }
 .site-nav nav, .site-footer > div { display: flex; align-items: center; gap: clamp(18px, 3.2vw, 43px); color: var(--muted); font-size: .91rem; }
 .site-nav nav a, .site-footer > div a { padding-block: 12px; white-space: nowrap; }
 .site-nav nav a:hover, .site-footer > div a:hover, .text-action:hover { color: var(--accent); }
+.site-nav nav .nav-github {
+  display: grid; place-items: center; flex: none; width: 44px; height: 44px;
+  padding: 0; border: 1px solid var(--line); border-radius: 9px;
+}
+.site-nav nav .nav-github:hover { border-color: #7c94c3; background: #172035; }
+.github-mark { color: #fff; flex: none; }
 
 .button {
   display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 12px;
@@ -158,6 +164,8 @@ h2 { font-size: clamp(1.72rem, 3.2vw, 3.32rem); letter-spacing: -.05em; font-wei
 .tool-copy h3 { font-size: 1.05rem; }
 .tool-copy p { color: var(--muted); margin-top: 7px; font-size: .93rem; }
 .tool-image { max-width: 520px; }
+.tool-image .shot-button { aspect-ratio: 1.85; overflow: hidden; border: 1px solid #3c4d69; border-radius: 12px; }
+.tool-image img { position: absolute; left: 0; bottom: -8%; width: 275%; max-width: none; border: 0; border-radius: 0; }
 
 .download-wrap { padding-block: clamp(40px, 7vw, 85px) clamp(35px, 4vw, 57px); }
 .download-panel { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding: clamp(22px, 4.4vw, 50px); border-radius: 17px; border: 1px solid #3e4f75; background: radial-gradient(ellipse at 76% 10%, #283d6b, transparent 65%), #151e35; }

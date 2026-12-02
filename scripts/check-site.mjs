@@ -8,7 +8,7 @@ const screenshots = new URL('../qa-output/', import.meta.url);
 const canonical = 'https://qing-yi-5427.github.io/hu-remote-site/';
 const repository = 'https://github.com/qing-yi-5427/hu-remote';
 const heading = /^在\s*Windows\s*上\s*远程连接\s*Mac$/;
-const homePreview = /放大查看.*连接首页/;
+const homePreview = /^放大查看「互」的连接首页$/;
 const nativeDownload = /^(?:\/qing-yi-5427\/hu-remote)\/releases\/(?:latest\/download|download\/v\d+\.\d+\.\d+)\/hu-remote\.exe$/;
 
 const html = await readFile(artifact, 'utf8');
@@ -50,6 +50,12 @@ async function verifyLayout(page, viewport) {
   })));
   assert.equal(logos.length, 2);
   assert.ok(logos.every(({ url, width, height }) => url.startsWith('file:') && width >= 32 && width === height));
+  const github = page.getByRole('link', { name: '在 GitHub 查看源码', exact: true });
+  assert.equal(await github.getAttribute('href'), repository);
+  assert.equal(await github.locator('svg[aria-hidden="true"]').getAttribute('viewBox'), '0 0 24 24');
+  const githubBox = await github.boundingBox();
+  assert.ok(githubBox && githubBox.width >= 44 && githubBox.height >= 44 &&
+    githubBox.x >= 0 && githubBox.x + githubBox.width <= viewport, 'the GitHub link must have a visible touch target');
 }
 
 async function verifyMetadata(page) {
@@ -64,6 +70,25 @@ async function verifyMetadata(page) {
   assert.equal(icon.readUInt16LE(0), 0);
   assert.equal(icon.readUInt16LE(2), 1);
   assert.ok(icon.readUInt16LE(4) > 0);
+}
+
+async function verifyGallery(page) {
+  const gallery = await page.locator('.shot-button img').evaluateAll((images) =>
+    Promise.all(images.map(async (image) => {
+      await image.decode();
+      return {
+        path: image.getAttribute('src'),
+        actual: [image.naturalWidth, image.naturalHeight],
+        declared: ['width', 'height'].map((name) => Number(image.getAttribute(name))),
+      };
+    })));
+  const { version } = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
+  const folder = `./screenshots/${version}/`;
+  assert.deepEqual(gallery.map(({ path }) => path).sort(),
+    ['connect', 'original', 'update', 'virtual'].map((name) => folder + name + '.png'));
+  for (const image of gallery) assert.deepEqual(image.actual, image.declared, image.path);
+  const shareImage = await page.locator('meta[property="og:image"]').getAttribute('content');
+  assert.equal(shareImage, new URL(folder + 'connect.png', canonical).href);
 }
 
 async function verifyLinks(page) {
@@ -122,6 +147,7 @@ async function withoutScripts() {
   }
   await verifyLayout(page, 390);
   await verifyMetadata(page);
+  await verifyGallery(page);
   await verifyLinks(page);
   await verifySetup(page);
   await capture(page, 'no-js-home.png');
@@ -154,6 +180,10 @@ async function desktopKeyboard() {
   await page.keyboard.press('Enter');
   assert.equal(new URL(page.url()).hash, '#main');
   assert.equal(await page.locator(':focus').getAttribute('id'), 'main');
+  await page.locator('.site-nav nav [href="#performance"]').focus();
+  await page.keyboard.press('Tab');
+  assert.ok(await page.getByRole('link', { name: '在 GitHub 查看源码', exact: true })
+    .evaluate((element) => element === document.activeElement && element.matches(':focus-visible')));
 
   const hero = page.getByRole('button', { name: homePreview });
   await hero.focus();
@@ -164,14 +194,14 @@ async function desktopKeyboard() {
   await page.keyboard.press('Escape');
   await dialog.waitFor({ state: 'hidden' });
   assert.equal(await hero.evaluate((element) => element === document.activeElement), true);
-  const settings = tools.getByRole('button', { name: /放大查看.*设置页/ });
-  await settings.focus();
+  const update = tools.getByRole('button', { name: /放大查看.*检查更新/ });
+  await update.focus();
   await page.keyboard.press('Enter');
-  const settingsPreview = page.getByRole('dialog', { name: /设置页/ });
-  await settingsPreview.getByRole('img').evaluate((element) => element.decode());
+  const updatePreview = page.getByRole('dialog', { name: /检查更新/ });
+  await updatePreview.getByRole('img').evaluate((element) => element.decode());
   await page.keyboard.press('Escape');
-  await settingsPreview.waitFor({ state: 'hidden' });
-  assert.equal(await settings.evaluate((element) => element === document.activeElement), true);
+  await updatePreview.waitFor({ state: 'hidden' });
+  assert.equal(await update.evaluate((element) => element === document.activeElement), true);
 
   await page.getByRole('tab', { name: '高性能虚拟屏' }).focus();
   await page.keyboard.press('ArrowRight');
