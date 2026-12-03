@@ -58,7 +58,7 @@ function Download() {
 
 function Wordmark() {
   return <a className="wordmark" href="#top">
-    <img className="wordmark-icon" src="./perchdesk.png" width="32" height="32" alt="" />
+    <img className="wordmark-icon" src="./hu-blue.png" width="32" height="32" alt="" />
     <span className="wordmark-name">互</span>
   </a>;
 }
