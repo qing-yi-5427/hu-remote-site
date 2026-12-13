@@ -1,6 +1,6 @@
 # 互 · 在 Windows 上远程控制 Mac
 
-[产品网站](https://qing-yi-5427.github.io/hu-remote-site/) · [程序源码与下载](https://github.com/qing-yi-5427/hu-remote)
+[产品网站](https://huremote.qyvega.top/) · [使用指南](https://huremote.qyvega.top/guides/) · [English](https://huremote.qyvega.top/en/) · [程序源码与下载](https://github.com/qing-yi-5427/hu-remote)
 
 ## 本地预览和测试
 
@@ -35,6 +35,6 @@ npm test
 - `src/aurora.frag` 负责光带与粒子，`src/light.jsx` 负责按需渲染。系统选择减少动态效果或设备无法使用 WebGL 时显示本地静态背景。
 - `src/tour.jsx` 展示应用界面，`src/sections.jsx` 包含交互示例、指南和问答。窗口大小和传输方向都在浏览器里演示，不会读写访客的文件和剪贴板。
 - 更新截图时同步修改 `package.json`、锁文件、`public/screenshots/<版本号>/` 和 `public/credits.txt`，核对版本说明和分享图片。仅使用隔离的空白配置和模拟桌面。历史实测的版本与日期独立于截图版本。
-- 将站点源码提交至本仓库的 `main` 分支。GitHub Pages 从 `gh-pages` 分支根目录发布 `dist/` 的内容，包括 `.nojekyll`。
+- 将站点源码提交至本仓库的 `main` 分支。GitHub Pages 从 `gh-pages` 分支根目录发布 `dist/` 的内容，包括 `.nojekyll` 和 `CNAME`。Cloudflare 中的 `huremote` 记录以仅 DNS 模式指向 `qing-yi-5427.github.io`。请保留 GitHub 项目名和分支，旧页面依赖 GitHub Pages 的重定向。
 
 [素材与许可](public/credits.txt)
