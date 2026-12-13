@@ -21,7 +21,14 @@ $env:SITE_BROWSERS = 'edge,firefox,webkit'
 npm test
 ```
 
-设置 `SITE_URL` 可以对已部署的站点执行同一组检查。测试输出保存在 `qa-output/`。
+设置 `SITE_URL` 可以对已部署的站点执行同一组检查。测试输出保存在 `qa-output/`。中文首页也可离线查看。浏览教程、切换语言请使用 `npm run preview` 对应的本地网址。
+
+## 搜索与多语言
+
+- 中文首页在根目录，英文版在 `en/`。两者共用交互组件，由 Vite 分别构建并预渲染。更新文案时请同时维护两种语言。
+- 在 `scripts/articles.mjs` 编辑双语教程。构建会生成索引页、各篇教程、双向语言链接、页面描述、结构化数据和 `sitemap.xml`。切换域名时要确保两种语言的页面和资源都已就绪。
+- 默认正式域名为 `huremote.qyvega.top`。如在原 GitHub Pages 子路径发布，在构建和测试前设置 `$env:HU_SITE='https://qing-yi-5427.github.io/hu-remote-site/'`。子路径构建不会写入 CNAME 或主机根目录的 robots.txt。
+- 保留 `public/` 下的 Google 和 IndexNow 公开所有权验证文件。正式发布后如需通知 IndexNow，运行 `npm run indexnow`。脚本先核对公网验证文件、网站地图和各页规范网址。收到回执不代表网页已经收录。
 
 ## 内容和发布
 

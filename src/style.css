@@ -333,3 +333,51 @@ footer nav { gap: 28px }
   [role="tab"] { padding-inline: 1.5vw }
   footer nav { gap: 12px }
 }
+
+/* Language switch and localized copy */
+.language { display: grid; place-items: center; min-width: 36px; min-height: 44px; font-weight: 600; font-size: 14px; color: #d5defa }
+.language:hover { color: white }
+.guide-more { margin-left: 53px }
+html:lang(en) .intro p { max-width: 650px; margin-inline: auto }
+html:lang(en) .intro p span { display:block }
+html:lang(en) .display h2 { font-size: clamp(34px,3.75vw,55px) }
+html:lang(en) .switcher button { padding-inline: clamp(9px,1.1vw,18px) }
+html:lang(en) .choices button { padding-inline: 3.2cqw }
+html:lang(en) .pane-info p { min-height: 7.2em }
+html:lang(en) .finish .btn { padding-inline: 19px }
+html:lang(en) .intro h1 { letter-spacing: -.048em }
+@media (min-width:761px) and (max-width:900px) {
+  .header-actions { gap: 5px }
+  .navigation nav { gap: 20px }
+  .quick-download { padding-inline: 13px }
+}
+@media (max-width:760px) {
+  footer nav { flex-wrap: wrap; gap: 0 16px }
+  html:lang(en) .intro p { width:min(88vw,420px); font-size:clamp(14px,3.4vw,16px); line-height:1.65 }
+  html:lang(en) .intro h1 { font-size:clamp(34px,9.5vw,58px) }
+  html:lang(en) .intro .btn { padding-inline:14px }
+  html:lang(en) .key.win { left:1%; top:34% }
+  html:lang(en) .display h2 { font-size:clamp(28px,7vw,38px) }
+  html:lang(en) .pane-info p { min-height:0 }
+}
+@media (max-width:560px) {
+  .guide-more { margin-left: 49px }
+  footer nav { gap:0 12px }
+  html:lang(en) [role="tab"] { padding-inline: 1.5vw }
+  html:lang(en) .finish .btn { padding-inline:13px }
+  html:lang(en) .intro small { font-size:11px }
+  html:lang(en) .key.win { top:24% }
+}
+@media (max-width:350px) {
+  html:lang(en) .header .github { display:none }
+}
+@media (max-width:385px) {
+  footer nav { gap: 0 10px }
+  footer nav a { font-size:12px }
+  .header-actions { gap:2px }
+  html:lang(en) .actions .btn { font-size:13px; padding-inline:11px; gap:5px }
+  html:lang(en) .intro small { font-size:10px }
+  html:lang(en) [role="tab"] { padding-inline: 1vw }
+  html:lang(en) .key.win { top:21% }
+  html:lang(en) .switcher button { padding-inline:7px }
+}

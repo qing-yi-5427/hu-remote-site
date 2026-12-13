@@ -1,3 +1,4 @@
+import { en, root } from './locale.js';
 import { version } from '../package.json';
 
 export const repo = 'https://github.com/qing-yi-5427/hu-remote';
@@ -39,13 +40,13 @@ export function Icon({ name, size = 20 }) {
 }
 
 export function Wordmark() {
-  return <a href="#top" className="brand" title="返回首页">
-    <img width="36" height="36" alt="" src="./hu-blue.png" />互 <span>Hu Remote</span>
+  return <a href="#top" className="brand" title={en ? "Back to home" : "返回首页"}>
+    <img width="36" height="36" alt="" src={root + "hu-blue.png"} />互 <span>Hu Remote</span>
   </a>;
 }
 
 export function Download() {
   return <a className="btn primary" href={download}>
-    <Icon name="windows" size={20}/>下载 Windows 版
+    <Icon name="windows" size={20}/>{en ? "Get for Windows" : "下载 Windows 版"}
   </a>;
 }

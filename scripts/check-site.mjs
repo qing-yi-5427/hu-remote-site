@@ -3,9 +3,7 @@ import { mkdir, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { chromium, firefox, webkit } from 'playwright';
 
-const product = 'https://github.com/qing-yi-5427/hu-remote';
-const site = 'https://qing-yi-5427.github.io/hu-remote-site/';
-const exe = product + '/releases/latest/download/hu-remote.exe';
+import { site, repo as product, download as exe } from './metadata.mjs';
 const built = new URL('../dist/index.html', import.meta.url);
 const target = process.env.SITE_URL ?? built.href;
 const out = new URL('../qa-output/', import.meta.url);

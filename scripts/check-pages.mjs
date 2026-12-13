@@ -1,0 +1,93 @@
+import assert from 'node:assert/strict';
+import { readFile, stat } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+import { site, pageURL, download } from './metadata.mjs';
+import { articles } from './articles.mjs';
+
+const base = new URL(process.env.SITE_URL || new URL('../dist/',import.meta.url));
+const local = base.protocol === 'file:';
+const paths = ['', 'guides/', ...articles.map(a=>'guides/'+a.slug+'/')];
+const urls = [false,true].flatMap(en => paths.map(path => pageURL(en,path)));
+const sitemap = await readFile('dist/sitemap.xml','utf8');
+assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]),urls);
+if(new URL(site).pathname === '/') {
+  assert.equal((await readFile('dist/CNAME','utf8')).trim(),new URL(site).hostname);
+  assert.ok((await readFile('dist/robots.txt','utf8')).includes('Sitemap: '+site+'sitemap.xml'));
+}
+const errors = [];
+const browser = await chromium.launch({channel:'msedge'});
+const out = new URL('../qa-output/',import.meta.url);
+const shot = (page,name) => page.screenshot({path:fileURLToPath(new URL(name+'.png',out))});
+try {
+  const page = await browser.newPage({viewport:{width:1280,height:880},reducedMotion:'reduce'});
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
+  page.on('console',e=>{if(e.type()==='error')errors.push(e.text())});
+  for(const en of [true,false]) for(const path of paths) {
+    const expected = pageURL(en,path);
+    const address = new URL(expected.slice(site.length)+(local?'index.html':''),base);
+    const html = await readFile('dist/'+expected.slice(site.length)+'index.html','utf8');
+    assert.ok(html.includes('<h1') && html.includes('<article') || !path && html.includes('id="hero-title"'));
+    const response = await page.goto(address.href);
+    assert.ok(local || response.status()===200, address.href);
+    if(!path)await page.locator('.tour-controls').waitFor();
+    assert.equal(await page.locator('h1').count(),1);
+    assert.equal(await page.locator('html').getAttribute('lang'),en?'en':'zh-CN');
+    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),expected);
+    assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'),expected);
+    assert.equal(await page.locator('link[hreflang="en"]').getAttribute('href'),pageURL(true,path));
+    assert.equal(await page.locator('link[hreflang="zh-Hans"]').getAttribute('href'),pageURL(false,path));
+    assert.equal(await page.locator('link[hreflang="x-default"]').getAttribute('href'),pageURL(false,path));
+    const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+    assert.equal(schema.url,expected);
+    const links = await page.locator('a').evaluateAll(aa=>aa.map(a=>a.href));
+    assert.ok(links.includes(download));
+    const langLink = await page.locator('a.language').evaluate(a=>a.href);
+    assert.equal(langLink,new URL(pageURL(!en,path).slice(site.length),base).href);
+    for(const link of links){
+      if (!link.startsWith(base.href)) {
+        assert.match(link,/^https:\/\/(github.com|support.apple.com)\//);
+        continue;
+      }
+      let file = link.slice(base.href.length).split('#')[0];
+      if(file===''||file.endsWith('/'))file+='index.html';
+      assert.ok((await stat('dist/'+file)).isFile(),link);
+    }
+    if(en) {
+      const body = (await page.locator('body').innerText()).replaceAll('互','').replace('中文','');
+      assert.doesNotMatch(body,/[\u4e00-\u9fff]/);
+    }
+    if(!path&&en){
+      await page.getByRole('tab',{name:'Connect'}).click();
+      await page.locator('.screen a').click();
+      await page.getByRole('button',{name:'Close',exact:true}).click();
+      await page.getByRole('button',{name:'Pin',exact:true}).click();
+      await page.locator('.display-art[data-view="mini"]').waitFor();
+      await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
+      await page.getByRole('tab',{name:'Virtual'}).click();
+      await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
+    }
+    for(const width of path ? [1280,390,320] : [1440,1024,920,800,761,760,600,470,390,375,360,320]) {
+      await page.setViewportSize({width,height:width<761?844:900});
+      const bad=await page.evaluate(()=>{
+        const items=[...document.querySelectorAll('h1,h2,a,summary,button,.actions,.header-actions,.switcher,.tour-controls,footer nav,.choices')];
+        const problems=items.filter(el=>{
+          if(!el.offsetWidth||!el.checkVisibility()) return false;
+          const rect=el.getBoundingClientRect();
+          return rect.left< -1 || rect.right > innerWidth+1 || el.clientWidth>0 && el.scrollWidth>el.clientWidth+2;
+        }).map(e=>e.tagName+' '+e.className+' '+e.innerText.slice(0,25));
+        if(document.documentElement.scrollWidth>innerWidth) problems.push('document overflow');
+        const nav=document.querySelector('.navigation nav');
+        if(nav?.offsetWidth&&nav.getBoundingClientRect().right>document.querySelector('.header-actions').getBoundingClientRect().left)problems.push('nav overlap');
+        return problems;
+      });
+      if(bad.length) errors.push([expected,width,bad]);
+      if(en&&!path&&[1440,390,320].includes(width) || path==='guides/mac-mini/'&&width===(en?390:1280)) await shot(page,(en?'en':'zh')+(path?'-article-':'-')+width);
+    }
+    if(path && path!=='guides/') assert.ok(await page.locator('figure img').evaluate(i=>i.naturalWidth>0));
+    await page.setViewportSize({width:1280,height:860});
+  }
+  assert.deepEqual(errors,[]);
+  console.log(urls.length+' pages OK: both languages, canonical, hreflang, site map, schema, links, images and responsive layouts');
+}finally{await browser.close()}
