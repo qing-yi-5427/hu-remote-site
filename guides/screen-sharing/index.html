@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN">
+    <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#06070c">
+    <title>局域网里找不到 Mac 怎么办？ · Hu Remote</title>
+    <meta name="description" content="设备列表为空、登录失败和进入后黑屏，排查的顺序不同。先用 Mac 的局域网地址直接连接，就能把设备发现问题和登录问题分开。">
+    <link rel="canonical" href="https://qing-yi-5427.github.io/hu-remote-site/guides/screen-sharing/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://qing-yi-5427.github.io/hu-remote-site/guides/screen-sharing/">
+    <link rel="alternate" hreflang="en" href="https://qing-yi-5427.github.io/hu-remote-site/en/guides/screen-sharing/">
+    <link rel="alternate" hreflang="x-default" href="https://qing-yi-5427.github.io/hu-remote-site/guides/screen-sharing/">
+    <link rel="sitemap" type="application/xml" href="https://qing-yi-5427.github.io/hu-remote-site/sitemap.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Hu Remote">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="局域网里找不到 Mac 怎么办？ · Hu Remote">
+    <meta property="og:description" content="设备列表为空、登录失败和进入后黑屏，排查的顺序不同。先用 Mac 的局域网地址直接连接，就能把设备发现问题和登录问题分开。">
+    <meta property="og:url" content="https://qing-yi-5427.github.io/hu-remote-site/guides/screen-sharing/">
+    <meta property="og:image" content="https://qing-yi-5427.github.io/hu-remote-site/screenshots/0.2.24/connect.webp">
+    <meta property="og:image:alt" content="互在 Windows 上的界面，桌面内容为模拟示意">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context":"https://schema.org","name":"局域网里找不到 Mac 怎么办？ · Hu Remote","url":"https://qing-yi-5427.github.io/hu-remote-site/guides/screen-sharing/","description":"设备列表为空、登录失败和进入后黑屏，排查的顺序不同。先用 Mac 的局域网地址直接连接，就能把设备发现问题和登录问题分开。","inLanguage":"zh-Hans","image":"https://qing-yi-5427.github.io/hu-remote-site/screenshots/0.2.24/connect.webp","@type":"TechArticle","isPartOf":{"@type":"WebSite","name":"Hu Remote","url":"https://qing-yi-5427.github.io/hu-remote-site/"}}</script>
+    <link rel="icon" href="../../hu-blue.ico">
+    <link rel="stylesheet" href="../../reading.css"></head>
+    <body>
+    <header><a class="brand" href="../../"><img width="34" height="34" src="../../hu-blue.png" alt="">互 <span>Hu Remote</span></a>
+    <a class="language" href="../../en/guides/screen-sharing/" lang="en" hreflang="en">EN</a>
+    <a class="download" href="https://github.com/qing-yi-5427/hu-remote/releases/latest/download/hu-remote.exe">下载 Windows 版</a></header>
+    <main>
+    <nav aria-label="页面位置"><a href="../../">Hu Remote</a> / <a href="../">使用指南</a></nav>
+    <article>
+      <h1>局域网里找不到 Mac 怎么办？</h1><p class="intro">设备列表为空、登录失败和进入后黑屏，排查的顺序不同。先用 Mac 的局域网地址直接连接，就能把设备发现问题和登录问题分开。</p>
+      <figure>
+        <a href="../../screenshots/0.2.24/connect.webp"><img width="1433" height="915" src="../../screenshots/0.2.24/connect.webp" alt="连接到 Mac 的显示方式选项与账户输入区"></a>
+        <figcaption>互 v0.2.24 · 演示界面，桌面内容为模拟数据 · 点击放大</figcaption>
+      </figure>
+      <section><h2><span aria-hidden="true">01</span>列表为空，先手动连接</h2><p>在 Mac「系统设置 → 网络」里选当前连接，查看详情中的 IP 地址。保持 Mac 唤醒，在互的连接首页手动填入这个地址。若可以连接，保存配置即可。</p><p>如果仍然超时，请确认两台电脑在可互相访问的局域网内。访客 Wi-Fi 可能隔离设备，即便它们接入同一台路由器。</p></section>
+<section><h2><span aria-hidden="true">02</span>能找到设备，但无法登录</h2><p>在 Mac「系统设置 → 通用 → 共享」中检查屏幕共享的允许用户。确认使用了正确的 Mac 本地账户。若出现设备身份变化提示，先核实是否重装了系统或地址分配给了另一台电脑。</p></section>
+<section><h2><span aria-hidden="true">03</span>登录后没有画面</h2><p>先试「使用 Mac 原屏」，确认能否显示已有桌面。只有虚拟屏失败时，检查 Apple 芯片和 macOS 版本要求，并将视频格式切回「自动」。如果 Mac 刚启动，等系统完成登录和共享服务启动后再试。</p></section>
+<section><h2><span aria-hidden="true">04</span>向项目反馈时</h2><p>记录 Windows 与 macOS 版本、原屏或虚拟屏、视频格式以及出错步骤。附截图前遮住地址、账户和任何私人内容。</p></section>
+      <aside><a href="../../#tour">查看应用导览 ↗</a>
+      <a href="https://support.apple.com/zh-cn/guide/mac-help/mh11848/mac">Apple 屏幕共享说明 ↗</a></aside>
+    </article>
+    <h2>其他指南</h2>
+    <ul><li><a href="../windows-to-mac/"><strong>用 Windows 远程控制 Mac</strong><span aria-hidden="true">↗</span></a></li>
+<li><a href="../mac-mini/"><strong>Mac mini 不接显示器，怎么从 Windows 使用？</strong><span aria-hidden="true">↗</span></a></li>
+<li><a href="../4k-retina/"><strong>设置 4K 虚拟屏与 Retina 显示</strong><span aria-hidden="true">↗</span></a></li>
+<li><a href="../file-transfer/"><strong>Windows 和 Mac 怎样双向传文件？</strong><span aria-hidden="true">↗</span></a></li>
+<li><a href="../choose-a-display/"><strong>Mac 远程桌面怎么选？原屏、虚拟屏和置顶小窗</strong><span aria-hidden="true">↗</span></a></li></ul>
+    <footer><a href="../../">← 返回互的首页</a><a href="https://github.com/qing-yi-5427/hu-remote/issues">反馈问题 ↗</a></footer>
+    </main></body></html>
