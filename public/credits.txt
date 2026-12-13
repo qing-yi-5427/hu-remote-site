@@ -1,16 +1,20 @@
 互 · 展示站素材与许可
 
-React Bits · Copyright (c) 2025 David Haz
-本网站使用原样引入的 FadeContent 和 SpotlightCard。来源为 DavidHDev/react-bits 官方仓库固定提交 4731fcb3ae0d5bf760ff989c5dd12b7fc4520241。
-提交：https://github.com/DavidHDev/react-bits/tree/4731fcb3ae0d5bf760ff989c5dd12b7fc4520241
-许可证：licenses/react-bits.md（该提交的 MIT 条款与 Commons Clause 限制）
+程序与下载
+https://github.com/qing-yi-5427/hu-remote
 
-React 运行时 MIT 许可见 licenses/react.txt、licenses/react-dom.txt 和 licenses/scheduler.txt。
+本站展示互 v0.2.24。连接首页使用空白配置，原屏查看器来自同版本的测试构建。
+虚拟屏与会话工具截图来自 Windows x64 发布版。查看器使用本机模拟画面，未连接个人设备。
+窗口切换、快捷键和传输为网页交互演示，不会访问你的电脑、文件或剪贴板。
 
-GitHub 图标取自 Primer Octicons 的 mark-github-24。MIT 许可见 licenses/octicons.txt。
-来源：https://github.com/primer/octicons/blob/3373ca66d742139a82ba6cac8e25bde287b79c15/icons/mark-github-24.svg
+光带由本站 WebGL 着色器实时绘制，静态光影取自同一场景。
+山峰、蓝色绸面和键帽素材由 OpenAI 图像生成工具制作。程序坞与桌面元素为演示绘制。
+互的标志来自应用本身，第三方产品名称和标志归各自所有者所有。
 
-界面截图来自「互」0.2.13。连接首页使用空白配置，两个查看器展示演示内容。
+React 运行时的 MIT 许可见 licenses/react.txt、licenses/react-dom.txt 和 licenses/scheduler.txt。
+GitHub 图标取自 Primer Octicons 的 mark-github-24，MIT 许可见 licenses/octicons.txt。
+https://github.com/primer/octicons/blob/3373ca66d742139a82ba6cac8e25bde287b79c15/icons/mark-github-24.svg
 
-性能数据来自 2026 年 12 月 1 日使用「互」0.2.6 的局域网 4K 办公滚动实测。逐秒图依据 Windows 合成窗口中观察到的不同源帧统计。
-测试脚本：https://github.com/qing-yi-5427/hu-remote/blob/d51170ecda0408f3e9b62865bde0546d19d04e94/qa/hp_presented_office.py
+历史性能数据来自 2026 年 12 月 1 日互 v0.2.6 的局域网 4K 办公滚动测试。
+逐秒统计依据 Windows 合成窗口观察到的不同源帧，仅代表该版本在当时环境下的表现。
+https://github.com/qing-yi-5427/hu-remote/blob/d51170ecda0408f3e9b62865bde0546d19d04e94/qa/hp_presented_office.py

@@ -1,291 +1,247 @@
 import assert from 'node:assert/strict';
 import { mkdir, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright';
+import { chromium, firefox, webkit } from 'playwright';
 
-const artifact = new URL('../dist/index.html', import.meta.url);
-const screenshots = new URL('../qa-output/', import.meta.url);
-const canonical = 'https://qing-yi-5427.github.io/hu-remote-site/';
-const repository = 'https://github.com/qing-yi-5427/hu-remote';
-const heading = /^在\s*Windows\s*上\s*远程连接\s*Mac$/;
-const homePreview = /^放大查看「互」的连接首页$/;
-const nativeDownload = /^(?:\/qing-yi-5427\/hu-remote)\/releases\/(?:latest\/download|download\/v\d+\.\d+\.\d+)\/hu-remote\.exe$/;
+const product = 'https://github.com/qing-yi-5427/hu-remote';
+const site = 'https://qing-yi-5427.github.io/hu-remote-site/';
+const exe = product + '/releases/latest/download/hu-remote.exe';
+const built = new URL('../dist/index.html', import.meta.url);
+const target = process.env.SITE_URL ?? built.href;
+const out = new URL('../qa-output/', import.meta.url);
+const { version } = JSON.parse(await readFile(new URL('../package.json', import.meta.url)));
+const html = await readFile(built, 'utf8');
+assert.doesNotMatch(html, /<script[^>]+\bsrc=|<link[^>]+rel=["']stylesheet/i);
+assert.match(html, /高性能虚拟屏/);
+assert.match(html, /随窗口创建虚拟屏/);
+assert.ok(html.includes(exe));
+const ico = await readFile(new URL('./hu-blue.ico', built));
+assert.equal(ico.readUInt16LE(2), 1);
+assert.ok(ico.readUInt16LE(4) > 0);
+await mkdir(out, { recursive: true });
 
-const html = await readFile(artifact, 'utf8');
-assert.doesNotMatch(html, /<script[^>]+\bsrc=/i, 'the local page must inline its script');
-assert.doesNotMatch(html, /<link[^>]+rel=["']stylesheet/i, 'the local page must inline its styles');
-await mkdir(screenshots, { recursive: true });
-const browser = await chromium.launch({ channel: 'msedge', headless: true, args: ['--disable-background-networking'] });
-
-function watch(page) {
-  page.setDefaultTimeout(8000);
+async function visit(browser, width, height, options = {}) {
   const errors = [];
-  page.on('pageerror', (error) => errors.push(error.message));
-  page.on('console', (message) => {
-    if (message.type() === 'error') errors.push(message.text());
+  const page = await browser.newPage({ viewport: { width, height }, ...options });
+  page.setDefaultTimeout(9000);
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
+  page.on('request', request => {
+    const url = new URL(request.url());
+    if (url.origin !== new URL(target).origin) errors.push('Unexpected third-party request ' + url.origin);
   });
-  page.on('request', (request) => {
-    if (!request.url().startsWith('file:')) errors.push(`unexpected external request: ${request.url()}`);
-  });
-  page.on('requestfailed', (request) => errors.push(`${request.failure()?.errorText}: ${request.url()}`));
-  return errors;
+  page.on('response', res => { if (res.status() >= 400) errors.push(res.url() + ' ' + res.status()); });
+  page.on('requestfailed', req => errors.push(req.url() + ' ' + req.failure()?.errorText));
+  await page.goto(target);
+  if (options.javaScriptEnabled !== false) await page.locator('.tour-controls').waitFor();
+  page.finish = async () => {
+    await page.close();
+    assert.deepEqual(errors, []);
+  };
+  return page;
 }
 
-async function capture(page, filename, fullPage = false) {
-  await page.screenshot({ path: fileURLToPath(new URL(filename, screenshots)), fullPage });
-}
-
-async function verifyLayout(page, viewport) {
-  const width = await page.evaluate(() => document.documentElement.scrollWidth);
-  assert.equal(width, viewport, 'horizontal scrolling detected');
-  const image = page.locator('.hero-shot');
-  await image.evaluate((element) => element.decode());
-  const dimensions = await image.evaluate((element) => ({ actual: [element.naturalWidth, element.naturalHeight],
-    declared: [Number(element.getAttribute('width')), Number(element.getAttribute('height'))] }));
-  assert.ok(dimensions.actual.every((value) => value > 0));
-  assert.deepEqual(dimensions.actual, dimensions.declared);
-  const logos = await page.locator('.wordmark-icon').evaluateAll((elements) => Promise.all(elements.map(async (element) => {
-    await element.decode();
-    return { url: element.src, width: element.naturalWidth, height: element.naturalHeight };
-  })));
-  assert.equal(logos.length, 2);
-  assert.ok(logos.every(({ url, width, height }) => url.startsWith('file:') && width >= 32 && width === height));
-  const github = page.getByRole('link', { name: '在 GitHub 查看源码', exact: true });
-  assert.equal(await github.getAttribute('href'), repository);
-  assert.equal(await github.locator('svg[aria-hidden="true"]').getAttribute('viewBox'), '0 0 24 24');
-  const githubBox = await github.boundingBox();
-  assert.ok(githubBox && githubBox.width >= 44 && githubBox.height >= 44 &&
-    githubBox.x >= 0 && githubBox.x + githubBox.width <= viewport, 'the GitHub link must have a visible touch target');
-}
-
-async function verifyMetadata(page) {
-  const title = await page.title();
-  assert.match(title, /Windows\s*远程连接\s*Mac/);
-  assert.match(title, /互/);
-  assert.equal(await page.locator('link[rel="canonical"]').count(), 1);
-  assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), canonical);
-  const favicon = new URL(await page.locator('link[rel="icon"]').evaluate((link) => link.href));
-  assert.equal(favicon.protocol, 'file:');
-  const icon = await readFile(favicon);
-  assert.equal(icon.readUInt16LE(0), 0);
-  assert.equal(icon.readUInt16LE(2), 1);
-  assert.ok(icon.readUInt16LE(4) > 0);
-}
-
-async function verifyGallery(page) {
-  const gallery = await page.locator('.shot-button img').evaluateAll((images) =>
-    Promise.all(images.map(async (image) => {
-      await image.decode();
-      return {
-        path: image.getAttribute('src'),
-        actual: [image.naturalWidth, image.naturalHeight],
-        declared: ['width', 'height'].map((name) => Number(image.getAttribute(name))),
-      };
-    })));
-  const { version } = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
-  const folder = `./screenshots/${version}/`;
-  assert.deepEqual(gallery.map(({ path }) => path).sort(),
-    ['connect', 'original', 'update', 'virtual'].map((name) => folder + name + '.png'));
-  for (const image of gallery) assert.deepEqual(image.actual, image.declared, image.path);
-  const shareImage = await page.locator('meta[property="og:image"]').getAttribute('content');
-  assert.equal(shareImage, new URL(folder + 'connect.png', canonical).href);
-}
-
-async function verifyLinks(page) {
-  const hero = page.getByRole('link', { name: '下载 Windows 版', exact: true }).first();
-  const download = new URL(await hero.getAttribute('href'));
-  assert.equal(download.origin, 'https://github.com');
-  assert.match(download.pathname, nativeDownload, 'download must point to the public GitHub Release EXE');
-  assert.equal(download.search + download.hash, '');
-  assert.equal(await page.locator('.nav-download').getAttribute('href'), download.href);
-  assert.equal(await page.getByRole('link', { name: '查看源码', exact: true }).first().getAttribute('href'), repository);
-}
-
-async function verifySetup(page) {
-  const setup = page.locator('#setup');
-  await setup.getByRole('heading', { name: '怎样从 Windows 连接 Mac', exact: true }).waitFor();
-  const steps = await setup.locator('ol > li').allTextContents();
-  assert.equal(steps.length, 3);
-  assert.match(steps[0], /屏幕共享/);
-  assert.match(steps[1], /hu-remote\.exe/i);
-  assert.match(steps[2], /查找设备|Mac.*(?:地址|主机名)/);
-}
-
-async function captureHero(page, filename) {
-  await page.locator('.hero-visual').evaluate(async (element) => {
-    await Promise.all(element.getAnimations().map((animation) => animation.finished));
-  });
-  const halo = page.locator('.stage-light');
-  await halo.evaluate((element) => {
-    const animation = element.getAnimations()[0];
-    if (!animation) throw new Error('missing screen border animation');
-    animation.pause();
-    animation.currentTime = 1000;
-  });
-  await capture(page, filename);
-  await halo.evaluate((element) => element.getAnimations()[0].finish());
-}
-
-async function withoutScripts() {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, javaScriptEnabled: false });
-  const errors = watch(page);
-  await page.goto(artifact.href);
-  const title = page.getByRole('heading', { level: 1, name: heading });
-  const download = page.getByRole('link', { name: '下载 Windows 版', exact: true }).first();
-  await title.waitFor({ state: 'visible' });
-  await download.waitFor({ state: 'visible' });
-  for (const element of [title, download]) {
-    const position = await element.boundingBox();
-    assert.ok(position && position.y >= 0 && position.y + position.height <= 844, 'the no-JavaScript first screen is missing content');
-    const painted = await element.evaluate((node) => {
-      for (let ancestor = node; ancestor; ancestor = ancestor.parentElement) {
-        if (Number(getComputedStyle(ancestor).opacity) === 0) return false;
-      }
-      return true;
+async function layout(page) {
+  const report = await page.evaluate(() => {
+    const overflows = [...document.querySelectorAll('a,button,summary,h1,h2,.intro p,.pane-info,.tour-controls,.actions,.switcher')].filter(el => {
+      if (!el.offsetWidth || !el.checkVisibility()) return false;
+      const box = el.getBoundingClientRect();
+      return box.left < -1 || box.right > innerWidth+1 || (el.clientWidth > 0 && el.scrollWidth > el.clientWidth+2);
     });
-    assert.ok(painted, 'the no-JavaScript content is visually hidden');
-  }
-  await verifyLayout(page, 390);
-  await verifyMetadata(page);
-  await verifyGallery(page);
-  await verifyLinks(page);
-  await verifySetup(page);
-  await capture(page, 'no-js-home.png');
-  assert.deepEqual(errors, []);
-  await page.close();
+    return {
+      width: document.documentElement.scrollWidth,
+      overflows: overflows.map(el => el.className || el.tagName),
+      missing: [...document.links].filter(a => a.hash && a.getAttribute('href').startsWith('#') && !document.getElementById(a.hash.slice(1))).map(a=>a.hash),
+      heading: document.querySelector('h1').innerText.replace(/\s|，/g, ''),
+    };
+  });
+  assert.equal(report.width, page.viewportSize().width);
+  assert.deepEqual(report.overflows, []);
+  assert.deepEqual(report.missing, []);
+  assert.equal(report.heading, '在Windows上打开Mac');
 }
 
-async function desktopKeyboard() {
-  const page = await browser.newPage({ viewport: { width: 1440, height: 1024 } });
-  const errors = watch(page);
-  await page.goto(artifact.href);
-  await page.getByRole('heading', { level: 1, name: heading }).waitFor();
-  await verifyLayout(page, 1440);
-  await verifyMetadata(page);
-  await verifyLinks(page);
-  await verifySetup(page);
-  const tools = page.locator('#tools');
-  assert.match(await tools.textContent(), /传文件/);
-  assert.match(await tools.textContent(), /检查更新/);
+async function home(page) {
+  await layout(page);
+  assert.match(await page.title(), /互.*Windows.*Mac/);
+  assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), site);
+  assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'), site + 'share.jpg');
+  const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+  assert.equal(schema.downloadUrl, exe);
+  assert.equal(await page.locator('.release').getAttribute('href'), product + '/releases/tag/v' + version);
+  assert.equal(await page.getByRole('link', { name: '在 GitHub 查看源码' }).getAttribute('href'), product);
+  const downloads = page.locator('a[href$="/hu-remote.exe"]');
+  assert.deepEqual(await downloads.evaluateAll(links => links.map(a => a.href)), [exe, exe, exe]);
+  for (const el of [page.locator('h1'), page.locator('.intro .primary')]) {
+    const box = await el.boundingBox();
+    assert.ok(box && box.y > 0 && box.y + box.height <= page.viewportSize().height);
+  }
+  // Once the page has loaded, inspect decoded dimensions without queuing a
+  // page-script promise (microtasks are suspended in script-disabled Firefox).
+  const images = await page.locator('.screen img').evaluateAll(list => list.map(img => ({
+    path: img.getAttribute('src'), width: img.naturalWidth, height: img.naturalHeight,
+    dw: +img.getAttribute('width'), dh: +img.getAttribute('height'),
+  })));
+  assert.equal(images.length, 4);
+  assert.deepEqual(images.map(i=>i.path), ['screen','original','virtual','connect'].map(name=>'./screenshots/'+version+'/'+name+'.webp'));
+  for (const { width, height, dw, dh, path } of images) assert.deepEqual([width,height], [dw,dh], path);
+  assert.equal(await page.locator('.brand img').count(), 2);
+  assert.equal(await page.locator('#setup li').count(), 3);
+  assert.match(await page.locator('#setup').innerText(), /屏幕共享[\s\S]*hu-remote.exe[\s\S]*查找设备/);
+}
 
-  const spotlight = page.locator('.stage');
-  await spotlight.hover({ position: { x: 48, y: 48 } });
-  const x = await spotlight.evaluate((element) => Number.parseFloat(element.style.getPropertyValue('--mouse-x')));
-  assert.ok(Math.abs(x - 48) < 1, 'React Bits spotlight did not follow the pointer');
-  await page.mouse.move(0, 0);
-  await captureHero(page, 'desktop-home.png');
+async function screenshot(page, name, fullPage = false) {
+  const file = new URL(name + '.png', out);
+  await page.screenshot({ path: fileURLToPath(file), fullPage });
+}
 
-  await page.keyboard.press('Tab');
-  assert.equal(await page.locator(':focus').textContent(), '跳到正文');
+async function staticPage(browser, engine) {
+  const page = await visit(browser, 390, 844, { javaScriptEnabled: false });
+  await home(page);
+  assert.equal(await page.locator('.tour-controls').isVisible(), false);
+  assert.equal(await page.locator('.static-slides details').count(), 3);
+  await page.locator('.static-slides summary').first().click();
+  await page.locator('.static-slides a').first().waitFor();
+  await page.locator('#faq summary').first().click();
+  assert.ok(await page.locator('#faq details[open] p').isVisible());
+  await page.finish();
+  console.log(engine, 'static HTML, local assets and downloads OK');
+}
+
+async function desktop(browser, engine) {
+  const page = await visit(browser, 1440, 900);
+  await home(page);
+  await page.waitForFunction(() => document.getAnimations().every(a =>
+    a.effect?.target?.classList?.contains('intro') !== true || a.playState === 'finished'));
+  await screenshot(page, engine + '-desktop');
+  if (await page.locator('canvas').isVisible()) {
+    await page.mouse.move(1280, 160);
+    await page.waitForFunction(() => parseFloat(document.querySelector('.sky').style.getPropertyValue('--x')) > .4);
+  }
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.locator('canvas').waitFor({state: 'hidden'});
+  assert.equal(await page.locator('.key span').first().evaluate(el => el.getAnimations().length), 0);
+  // WebKit on Windows skips links during its default Tab traversal.
+  if (engine === 'webkit') await page.locator('.skip').focus();
+  else await page.keyboard.press('Tab');
+  assert.equal(await page.locator(':focus').innerText(), '跳到正文');
   await page.keyboard.press('Enter');
-  assert.equal(new URL(page.url()).hash, '#main');
-  assert.equal(await page.locator(':focus').getAttribute('id'), 'main');
-  await page.locator('.site-nav nav [href="#performance"]').focus();
-  await page.keyboard.press('Tab');
-  assert.ok(await page.getByRole('link', { name: '在 GitHub 查看源码', exact: true })
-    .evaluate((element) => element === document.activeElement && element.matches(':focus-visible')));
-
-  const hero = page.getByRole('button', { name: homePreview });
-  await hero.focus();
-  await page.keyboard.press('Enter');
-  const dialog = page.getByRole('dialog', { name: /连接首页/ });
-  await dialog.waitFor();
-  assert.equal(await page.locator(':focus').textContent(), '关闭');
-  await page.keyboard.press('Escape');
-  await dialog.waitFor({ state: 'hidden' });
-  assert.equal(await hero.evaluate((element) => element === document.activeElement), true);
-  const update = tools.getByRole('button', { name: /放大查看.*检查更新/ });
-  await update.focus();
-  await page.keyboard.press('Enter');
-  const updatePreview = page.getByRole('dialog', { name: /检查更新/ });
-  await updatePreview.getByRole('img').evaluate((element) => element.decode());
-  await page.keyboard.press('Escape');
-  await updatePreview.waitFor({ state: 'hidden' });
-  assert.equal(await update.evaluate((element) => element === document.activeElement), true);
-
-  await page.getByRole('tab', { name: '高性能虚拟屏' }).focus();
+  await page.locator('main:focus').waitFor();
+  await page.locator('.intro a[href="#tour"]').click();
+  assert.equal(new URL(page.url()).hash, '#tour');
+  await page.getByRole('button', {name:'停止导览'}).waitFor();
+  // Advance the slide timer without waiting through the entire presentation.
+  for (const name of ['Mac 原屏', '会话工具', '连接首页']) {
+    await page.locator('.time').evaluate(el => el.getAnimations()[0].finish());
+    await page.getByRole('tab', {name, selected:true}).waitFor();
+  }
+  await page.locator('.time').evaluate(el => el.getAnimations()[0].finish());
+  await page.getByRole('button', {name:'播放导览'}).waitFor();
+  const tab = page.getByRole('tab',{name:'连接首页'});
+  await tab.focus();
   await page.keyboard.press('ArrowRight');
-  await page.getByRole('tab', { name: 'Mac 原屏', selected: true }).waitFor();
+  await page.getByRole('tab',{name:'虚拟屏',selected:true}).waitFor();
+  await page.keyboard.press('ArrowRight');
   assert.equal(await page.locator(':focus').textContent(), 'Mac 原屏');
-  await page.getByRole('tabpanel').getByRole('img').evaluate((element) => element.decode());
+  await page.keyboard.press('End');
+  await page.locator('#tab-connect:focus').waitFor();
   await page.keyboard.press('Home');
-  await page.getByRole('tab', { name: '高性能虚拟屏', selected: true }).waitFor();
-  assert.equal(await page.locator(':focus').textContent(), '高性能虚拟屏');
-  await page.getByRole('tabpanel').getByRole('img').evaluate((element) => element.decode());
-
-  const slider = page.getByRole('slider');
-  await slider.focus();
+  await page.locator('#tab-screen:focus').waitFor();
+  for (const button of await page.getByRole('tab').all()) {
+    await button.click();
+    const opener = page.locator('.screen a');
+    await opener.focus();
+    await page.keyboard.press('Enter');
+    const dialog = page.getByRole('dialog');
+    await dialog.waitFor();
+    await dialog.locator('img').evaluate(img => img.decode());
+    assert.equal(await dialog.locator('img').getAttribute('src'), await opener.getAttribute('href'));
+    assert.equal(await page.locator(':focus').getAttribute('aria-label'), '关闭');
+    await page.keyboard.press('Escape');
+    await dialog.waitFor({state:'hidden'});
+    assert.ok(await opener.evaluate(el=>el===document.activeElement));
+  }
+  for (const mode of ['full', 'mini', 'window']) {
+    const i = ['window','full','mini'].indexOf(mode);
+    await page.locator('.switcher button').nth(i).click();
+    assert.equal(await page.locator('.display-art').getAttribute('data-view'), mode);
+  }
+  const handle = page.getByRole('slider',{name:'演示窗口宽度'});
+  await handle.focus();
+  await page.keyboard.press('Home');
+  assert.equal(await handle.getAttribute('aria-valuenow'),'44');
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await handle.getAttribute('aria-valuenow'),'46');
+  await handle.hover();
+  const bounds = await handle.boundingBox();
+  await page.mouse.down();
+  await page.mouse.move(bounds.x + 150, bounds.y + 80, {steps: 5});
+  await page.mouse.up();
+  await page.waitForFunction(() => Number(document.querySelector('.resize-handle').getAttribute('aria-valuenow')) > 55);
+  await page.getByRole('button',{name:'粘贴'}).click();
+  assert.deepEqual(await page.locator('kbd').allTextContents(),['Ctrl','V','⌘','V']);
+  await page.getByRole('button',{name:/切换文件传输方向/}).click();
+  assert.match(await page.locator('.files').innerText(),/另存到 Windows/);
+  await page.locator('#setup .image-link').click();
+  await page.getByRole('dialog',{name:'连接首页'}).waitFor();
+  await page.keyboard.press('Escape');
+  const faq = page.locator('#faq');
+  for (const summary of await faq.locator('summary').all()) await summary.click();
+  assert.equal(await faq.locator('details[open]').count(), 8);
+  assert.match(await faq.innerText(), /HEVC 4:4:4（实验）/);
+  assert.match(await faq.innerText(), /v0\.2\.6[\s\S]*52\.79/);
+  await faq.getByRole('slider').focus();
   await page.keyboard.press('End');
   await page.locator('[aria-valuetext="第 30 秒，52 帧"]').waitFor();
   await page.keyboard.press('Home');
   await page.locator('[aria-valuetext="第 1 秒，53 帧"]').waitFor();
-  await page.locator('.measure-note summary').click();
-  const metrics = await page.locator('#performance').textContent();
-  assert.match(metrics, /52\.79/);
-  assert.equal(await page.locator('.hero-note').innerText(), 'Windows x64 · 单个 EXE，无需安装');
-  assert.match(metrics, /1,585/);
-  assert.match(metrics, /37\.5/);
-  await page.getByRole('link', { name: /连接指南|连接步骤/ }).first().click();
-  assert.equal(new URL(page.url()).hash, '#setup');
-  await capture(page, 'desktop-page.png', true);
-  assert.deepEqual(errors, []);
-  await page.close();
+  await page.locator('footer .return').click();
+  await page.waitForFunction(()=>scrollY===0);
+  for (const width of [1920,1280,1024,900,800,768,720,540,390,360,320]) {
+    await page.setViewportSize({width,height:900});
+    await layout(page);
+  }
+  await page.finish();
+  console.log(engine, 'tour, preview, keyboard, interactive diagrams, FAQ and responsive layout OK');
 }
 
-async function mobileTouch() {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-  const errors = watch(page);
-  await page.goto(artifact.href);
-  await page.getByRole('heading', { level: 1, name: heading }).waitFor();
-  await verifyLayout(page, 390);
-  await captureHero(page, 'mobile-home.png');
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  assert.equal(await page.locator('.stage').evaluate((element) => getComputedStyle(element, '::before').display), 'none');
-  assert.equal(await page.locator('.hero-visual').evaluate((element) => getComputedStyle(element).animationDuration), '0s');
-  assert.equal(await page.locator('.stage-light').evaluate((element) => getComputedStyle(element).display), 'none');
-
-  const hero = page.getByRole('button', { name: homePreview });
-  await hero.tap();
-  await page.getByRole('button', { name: '原始尺寸' }).tap();
-  const preview = page.getByRole('dialog');
-  const zoom = await preview.getByRole('img').evaluate(async (element) => {
-    await element.decode();
-    return [element.getBoundingClientRect().width, element.naturalWidth];
-  });
-  assert.ok(zoom[0] > 390);
-  assert.equal(zoom[0], zoom[1]);
-  await preview.getByRole('region').evaluate((element) => { element.scrollLeft = 390; });
-  await capture(page, 'mobile-zoom.png');
-  await preview.getByRole('button', { name: '关闭' }).tap();
-  await preview.waitFor({ state: 'hidden' });
-  assert.equal(await hero.evaluate((element) => element === document.activeElement), true);
-  await page.getByRole('tab', { name: 'Mac 原屏' }).tap();
-  await page.getByRole('tab', { name: 'Mac 原屏', selected: true }).waitFor();
-  await page.locator('.plot-bars').tap({ position: { x: 50, y: 10 } });
-  assert.notEqual(await page.getByRole('slider').getAttribute('aria-valuetext'), '第 1 秒，53 帧');
-  await capture(page, 'mobile-page.png', true);
-  assert.deepEqual(errors, []);
-  await page.close();
-
-  const compact = await browser.newPage({ viewport: { width: 320, height: 720 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
-  const compactErrors = watch(compact);
-  await compact.goto(artifact.href);
-  await compact.getByRole('heading', { level: 1, name: heading }).waitFor();
-  await verifyLayout(compact, 320);
-  await capture(compact, 'compact-home.png');
-  await compact.getByRole('link', { name: '性能实测' }).tap();
-  assert.equal(new URL(compact.url()).hash, '#performance');
-  await compact.locator('.measure-note summary').tap();
-  await verifyLayout(compact, 320);
-  assert.deepEqual(compactErrors, []);
-  await compact.close();
+async function touch(browser, engine) {
+  const page = await visit(browser, 390, 844, { isMobile:engine !== 'firefox', hasTouch:true, reducedMotion:'reduce' });
+  await home(page);
+  await screenshot(page, engine + '-phone');
+  await page.locator('.menu-btn').tap();
+  await page.getByRole('link',{name:'界面导览',exact:true}).tap();
+  assert.equal(await page.locator('.menu-btn').getAttribute('aria-expanded'), 'false');
+  await page.locator('.screen .image-link').tap();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByRole('button',{name:'原始尺寸'}).tap();
+  assert.equal(await dialog.locator('img').evaluate(img=>img.getBoundingClientRect().width),1680);
+  await dialog.getByRole('region').evaluate(el=>{el.scrollLeft=330;});
+  assert.ok(await dialog.getByRole('region').evaluate(el=>el.scrollLeft>0));
+  await dialog.getByRole('button',{name:'适应窗口'}).tap();
+  assert.ok((await dialog.locator('img').boundingBox()).width <=390);
+  await dialog.getByRole('button',{name:'关闭'}).tap();
+  await page.getByRole('tab',{name:'会话工具'}).tap();
+  await page.getByRole('tab',{name:'会话工具',selected:true}).waitFor();
+  await page.setViewportSize({width:320,height:720});
+  await page.locator('.menu-btn').tap();
+  await page.getByRole('link',{name:'常见问题',exact:true}).tap();
+  await page.locator('#performance summary').tap();
+  await page.locator('.archive-bars').tap({position:{x:42,y:16}});
+  assert.notEqual(await page.locator('#second').getAttribute('aria-valuetext'), '第 1 秒，53 帧');
+  await layout(page);
+  await page.finish();
+  console.log(engine, 'touch navigation and full-size images OK');
 }
 
-try {
-  await withoutScripts();
-  await desktopKeyboard();
-  await mobileTouch();
-  console.log('Edge passed the no-JavaScript homepage, desktop keyboard, and 320/390px mobile touch checks.');
-} finally {
-  await browser.close();
+for (const engine of (process.env.SITE_BROWSERS || 'edge').split(',')) {
+  const driver = {edge:chromium, chromium, firefox, webkit}[engine];
+  const browser = await driver.launch(engine==='edge' ? {channel:'msedge', args:['--disable-background-networking']} : {});
+  try {
+    await staticPage(browser, engine);
+    await desktop(browser, engine);
+    await touch(browser, engine);
+  } finally {
+    await browser.close();
+  }
 }
