@@ -43,7 +43,7 @@ function DisplayDemo() {
   const [width, setWidth] = useState(78);
   return <section className="display wrap" id="features" aria-labelledby="display-title">
     <div className="display-copy">
-      <div className="eyebrow" id="modes">{en ? "High-performance virtual display" : "高性能虚拟屏"}</div>
+      <div className="eyebrow" id="modes">{en ? "Windows x64 · Virtual display" : "Windows x64 · 高性能虚拟屏"}</div>
       <h2 id="display-title">{en ? "A desktop that" : "窗口多大，"}<br/><em>{en ? "fits your window." : "桌面就多大。"}</em></h2>
       <p>{en ? "Widen the window to see more code. Go full screen to edit, then pin a small view while the build runs." : "拉宽窗口，Mac 桌面跟着变宽。全屏写代码，等编译时切回置顶小窗。"}</p>
       <div className="switcher" role="group" aria-label={en ? "Preview mode" : "演示窗口模式"}>
@@ -141,7 +141,7 @@ export function Features() {
   return <>
     <DisplayDemo/>
     <section className="wrap tools" id="tools" aria-labelledby="tools-title">
-      <div className="eyebrow">{en ? "Everyday tools" : "跨设备操作"}</div>
+      <div className="eyebrow">{en ? "Windows · Everyday tools" : "Windows · 跨设备操作"}</div>
       <h2 id="tools-title">{en ? "Two computers. " : "换了电脑，"}<em>{en ? "One workflow." : "习惯照旧。"}</em></h2>
       <div className="panes"><ShortcutDemo/><FileDemo/></div>
     </section>
@@ -150,8 +150,8 @@ export function Features() {
 
 const steps = [
   [(en ? "Enable Screen Sharing on the Mac" : '在 Mac 开启屏幕共享'), (en ? "Open System Settings → General → Sharing. Turn on Screen Sharing and allow access for the Mac account you plan to use." : '打开「系统设置 → 通用 → 共享」，启用「屏幕共享」，允许要登录的 Mac 账户访问。')],
-  [(en ? "Find the Mac from Windows" : '在 Windows 找到 Mac'), (en ? "Connect both computers to the same network. Run hu-remote.exe and discover your Mac, or enter its address or hostname." : '两台电脑接入同一局域网。双击 hu-remote.exe，点「查找设备」选择 Mac，也可以输入地址或主机名。')],
-  [(en ? "Choose a display and sign in" : '选择屏幕，登录 Mac'), (en ? "Pick a virtual display or the original screen. Enter your Mac credentials and click Connect. Save the profile to open it again from the sidebar." : '选择虚拟屏或 Mac 原屏，输入 Mac 账户和密码，点「连接」。保存配置后，下次可从左侧直接打开。')],
+  [(en ? "Find your Mac" : '找到你的 Mac'), (en ? "Use the same local network. On Windows, run hu-remote.exe and search for your Mac. On Android, open My Mac and select a device or tap Add Mac." : '连接同一局域网。Windows 双击 hu-remote.exe，点「查找设备」。Android 在「我的 Mac」里选择设备，或点「添加 Mac」输入地址。')],
+  [(en ? "Choose a display and sign in" : '选择屏幕，登录 Mac'), (en ? "Pick a virtual display or the original screen. Enter your Mac credentials and click Connect. Save the connection to use it again." : '选择虚拟屏或 Mac 原屏，输入 Mac 账户和密码，点「连接」。保存后，下次从设备列表直接打开。')],
 ];
 
 export function Setup({ onPreview }) {
@@ -174,7 +174,7 @@ export function Setup({ onPreview }) {
 function Archive() {
   const [second, setSecond] = useState(1);
   return <div className="archive">
-    <p>{en ? "On December 1, 2026, Hu Remote v0.2.6 displayed an average of 52.79 distinct source frames per second while scrolling a 4K virtual desktop over a LAN using H.264. The 95th percentile frame interval was 25.0 ms. These results apply only to that setup." : "2026 年 12 月 1 日，互 v0.2.6 在局域网以 H.264 传输 4K 虚拟屏的办公滚动画面，Windows 窗口平均每秒显示 52.79 个不同源帧。帧间隔 P95 为 25.0 毫秒。这组数据只代表当时的测试环境。"}</p>
+    <p>{en ? "On December 1, 2026, Hu Remote v0.2.6 for Windows displayed an average of 52.79 distinct source frames per second while scrolling a 4K virtual desktop over a LAN using H.264. The 95th percentile frame interval was 25.0 ms. These results apply only to that setup." : "2026 年 12 月 1 日，互 v0.2.6 在局域网以 H.264 传输 4K 虚拟屏的办公滚动画面，Windows 窗口平均每秒显示 52.79 个不同源帧。帧间隔 P95 为 25.0 毫秒。这组数据只代表当时的测试环境。"}</p>
     <figure>
       <figcaption>{en ? "Visible frames in the first 30 seconds " : "前 30 秒的逐秒可见帧数 "}<output htmlFor="second">{en ? `${second}s · ${frames[second-1]} frames` : `第 ${second} 秒 · ${frames[second-1]} 帧`}</output></figcaption>
       <div className="archive-bars" aria-hidden="true" onPointerDown={e => {
@@ -191,14 +191,18 @@ function Archive() {
 }
 
 const questions = [
+  [en ? 'Can I use a phone without a keyboard?' : 'Android 手机没有外接键盘也能用吗？',
+    <>{en ? 'Yes. Choose direct touch or use the screen like a trackpad. You can bring up the on-screen keyboard for text. ' : '可以。可选直接触控或触控板模式，输入文字时用软键盘。'}<a href="./guides/android-to-mac/">{en ? 'Connect from Android ↗' : '查看手机和平板连接指南 ↗'}</a></>],
+  [en ? 'Why isn’t a swipe reaching the Mac?' : '小米平板键盘盖的手势没传到 Mac 怎么办？',
+    <>{en ? 'Run the trackpad test under Keyboard and Pointer, then check that session capture is on. Some system gestures stay with Android. Press Esc to release the trackpad. ' : '在「键盘与指针」里运行触控板自测，确认「会话中自动接管触控板」已开启。部分手势可能由 Android 系统保留。按 Esc 可以释放触控板。'}<a href="./guides/tablet-trackpad/">{en ? 'Trackpad controls ↗' : '查看手势说明 ↗'}</a></>],
   [(en ? "What should I install on my Mac?" : 'Mac 上需要安装什么？'), (en ? "Nothing extra. Enable the built-in Screen Sharing service. If Remote Management is already on, check that your account has permission to control the Mac." : '无需另装软件。打开系统自带的「屏幕共享」即可。如果 Mac 已启用「远程管理」，请确认你的账户有控制权限。')],
   [(en ? "Which display should I choose?" : '应该选虚拟屏还是 Mac 原屏？'), (en ? "Use the original screen to keep your existing desktop or to connect to an Intel Mac. A virtual display can follow the Windows window on Apple silicon with macOS 14 or later. Choose Custom video size to set the initial viewing area. You can then drag any edge to resize the window while keeping the Mac resolution unchanged." : '想接着操作 Mac 显示器上的现有窗口，或者使用 Intel Mac，选「使用 Mac 原屏」。想让工作区跟随 Windows 窗口调整，选「随窗口创建虚拟屏」，需要运行 macOS 14 或更高版本的 Apple 芯片 Mac。也可以选「自定义画面尺寸」指定初始画面区，之后拖动窗口边缘只缩放画面，Mac 分辨率保持不变。')],
   [(en ? "Why can’t I find my Mac?" : '局域网里找不到 Mac 怎么办？'), (en ? "Check that both devices share a local network, that the Mac is awake and that your account has access. Enter its local IP address or hostname manually if needed. Verify the address on a trusted network before signing in." : '确认两台设备在同一局域网、Mac 处于唤醒状态，且已允许你的账户共享屏幕。也可以在连接首页手动输入 Mac 的局域网 IP 地址或主机名。首次连接时请在可信网络核实设备地址。')],
-  [(en ? "Which video format should I use?" : '视频格式怎么选？'), <>{en ? "For a direct connection to a high-performance virtual display, start with Automatic under Advanced Settings → Display and Performance. On supported PCs, experimental HEVC 4:4:4 can help with fine colored details. " : "日常直连高性能虚拟屏，建议在「高级设置 → 显示与性能 → 视频格式」选择「自动」。经常查看彩色小字和细线，也可以在支持的电脑上试用「HEVC 4:4:4（实验）」。"}<a href={release}>{en ? "Read the release notes ↗" : "了解本次 4K 滚动和解码优化 ↗"}</a></>],
-  [(en ? "How can I keep my Mac awake?" : '怎样让 Mac 在会话期间保持唤醒？'), (en ? "For direct high-performance virtual sessions, enable Remote Login for the same account under Sharing on the Mac. Then enable Keep Mac Awake in Advanced Settings. This optional SSH feature is off by default and may keep the physical display on. Normal power settings resume when you disconnect." : '直连高性能虚拟屏时，可在「高级设置」勾选「会话期间保持 Mac 唤醒」。需要先在 Mac 的「共享」中开启「远程登录」，允许同一账户通过 SSH 登录。此项默认关闭，启用后实体显示器也可能保持亮起。会话结束后恢复系统的电源设置。')],
-  [(en ? "What are the file transfer limits?" : '传文件有哪些限制？'), (en ? "Virtual sessions support regular files up to 128 MiB each. Send multiple files in sequence. Save incoming files to Windows before closing the panel. On the original display, open File Tools in the viewer toolbar." : '虚拟屏每个普通文件最多 128 MiB，可多选后依次发送。接收文件后，先点「另存到 Windows」完成保存，再关闭面板。使用原屏时，可从查看器工具栏打开「文件工具」。')],
-  [(en ? "How do I update?" : '如何获取新版？'), <>{en ? "Use Check for Updates in the bottom left of the connection window. The app verifies the download, replaces the executable and restarts. You can also download from " : "在连接首页左下角点「检查更新」。发现新版本后点「立即更新」，互会下载并校验文件，替换后自动重启。也可以直接从 "}<a href={repo + '/releases'}>GitHub Releases ↗</a>{en ? "." : " 下载。"}</>],
-  [(en ? "Are there past 4K performance measurements?" : '有 4K 屏幕共享的历史实测数据吗？'), <Archive/>],
+  [(en ? "Which video format should I use on Windows?" : 'Windows 上的视频格式怎么选？'), <>{en ? "For a direct connection to a high-performance virtual display, start with Automatic under Advanced Settings → Display and Performance. On supported PCs, experimental HEVC 4:4:4 can help with fine colored details. " : "日常直连高性能虚拟屏，建议在「高级设置 → 显示与性能 → 视频格式」选择「自动」。经常查看彩色小字和细线，也可以在支持的电脑上试用「HEVC 4:4:4（实验）」。"}<a href={release}>{en ? "Read the release notes ↗" : "查看更新说明 ↗"}</a></>],
+  [(en ? "How can I keep my Mac awake from Windows?" : '如何在 Windows 会话期间让 Mac 保持唤醒？'), (en ? "For direct high-performance virtual sessions, enable Remote Login for the same account under Sharing on the Mac. Then enable Keep Mac Awake in Advanced Settings. This optional SSH feature is off by default and may keep the physical display on. Normal power settings resume when you disconnect." : '直连高性能虚拟屏时，可在「高级设置」勾选「会话期间保持 Mac 唤醒」。需要先在 Mac 的「共享」中开启「远程登录」，允许同一账户通过 SSH 登录。此项默认关闭，启用后实体显示器也可能保持亮起。会话结束后恢复系统的电源设置。')],
+  [(en ? "What are the Windows file transfer limits?" : 'Windows 上传文件有哪些限制？'), (en ? "Virtual sessions support regular files up to 128 MiB each. Send multiple files in sequence. Save incoming files to Windows before closing the panel. On the original display, open File Tools in the viewer toolbar." : '虚拟屏每个普通文件最多 128 MiB，可多选后依次发送。接收文件后，先点「另存到 Windows」完成保存，再关闭面板。使用原屏时，可从查看器工具栏打开「文件工具」。')],
+  [(en ? "How do I update?" : '如何获取新版？'), <>{en ? "Use Check for Updates in the Windows connection window or in Android settings. For a manual update, choose the EXE on Windows or the official APK on Android from " : "Windows 在连接首页左下角检查更新，Android 在设置里检查更新。手动更新时，请从 "}<a href={repo + '/releases'}>GitHub Releases ↗</a>{en ? "." : " 下载对应平台的 EXE 或正式版 APK。"}</>],
+  [(en ? "Are there past Windows 4K performance measurements?" : '有 Windows 端的 4K 历史实测数据吗？'), <Archive/>],
 ];
 
 export function Questions() {

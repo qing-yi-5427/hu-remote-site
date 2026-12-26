@@ -3,10 +3,9 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build } from 'vite';
 import react from '@vitejs/plugin-react';
-import { head, pageURL, site } from './metadata.mjs';
+import { head, pageURL, site, version } from './metadata.mjs';
 import { renderGuides } from './guides.mjs';
 
-const {version} = JSON.parse(await readFile('package.json', 'utf8'));
 const urls = [];
 for (const en of [false,true]) {
   const mode = en ? 'english' : 'production';
@@ -27,14 +26,14 @@ for (const en of [false,true]) {
     if (!html.includes(placeholder)) throw new Error('Missing static root');
     if (en) html = html.replace('lang="zh-CN"','lang="en"').replace('href="./hu-blue.ico"','href="../hu-blue.ico"')
       .replaceAll('url(./','url(../');
-    const title = en ? 'Hu Remote · Control your Mac from Windows over a LAN' : '互 Hu Remote · 在 Windows 上远程控制 Mac 和 Mac mini';
+    const title = en ? 'Hu Remote · Control your Mac from Windows or Android' : '互 Hu Remote · 用 Windows 或 Android 远程控制 Mac 和 Mac mini';
     const description = en
-      ? 'Use built-in macOS Screen Sharing from a Windows PC on your local network. Choose the original screen or a 4K virtual display, and move files both ways.'
-      : '在局域网用 Windows 远程控制 Mac 或 Mac mini。开启 macOS 自带的屏幕共享即可，Mac 端无需安装。支持原屏、4K 虚拟屏、Retina 和双向文件传输。';
-    html = html.replace(/<title>.*?<\/title>/, () => head(en, '', title, description, en ? 'screenshots/'+version+'/screen.webp' : 'share.jpg'))
+      ? `Hu Remote v${version} brings macOS Screen Sharing to Windows x64 and Android 11+ tablets and phones. Use a 4K virtual display, a keyboard cover or a mouse and trackpad.`
+      : `互 v${version} 支持 Windows x64 和 Android 11+ 手机、平板。通过 macOS 屏幕共享远程控制 Mac，支持 4K 虚拟屏、双向文件传输、小米平板键盘盖、触控板手势和外接键鼠。`;
+    html = html.replace(/<title>.*?<\/title>/, () => head(en, '', title, description))
       .replace(placeholder, () => '<div id="root">' + renderPage() + '</div>');
     await writeFile(folder + '/index.html', html);
-    urls.push(pageURL(en), ...await renderGuides(en,folder,version));
+    urls.push(pageURL(en), ...await renderGuides(en,folder));
   } finally {
     await rm(temporary, {recursive:true,force:true});
   }

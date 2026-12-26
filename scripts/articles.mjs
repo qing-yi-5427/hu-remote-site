@@ -1,6 +1,44 @@
 // Each section contains a short heading and one or more paragraphs in each language.
 export const articles = [
   {
+    slug: 'android-to-mac', screen: 'tablet-home',
+    zh: [
+      '用 Android 手机或平板连接 Mac',
+      '互支持 Android 11 及更高版本。手机适合临时查看桌面，平板接上键盘和鼠标后，可以在 Mac 上继续编辑文档。',
+      ['准备好两台设备', '在本页下载 Android 正式版 APK。打开 Mac 的「系统设置 → 通用 → 共享」，启用「屏幕共享」，确认要登录的 Mac 账户有访问权限。Mac 端无需安装互。'],
+      ['在「我的 Mac」找到设备', '将手机或平板接入 Mac 所在的局域网。打开互，在「局域网中的 Mac」里选择设备。也可以点「添加 Mac」，输入局域网 IP 地址或主机名。', '首次连接先核对地址，再填 Mac 的本地账户和密码。选原屏可以继续使用已经打开的窗口。使用 Apple 芯片和 macOS 14 或更高版本时，也可以尝试高性能虚拟屏。'],
+      ['用手机操作', '平板上的透明玻璃侧栏在手机上会变成底部导航。进入「键盘与指针」，直接触控适合点按，触控板模式则能在小屏幕上细调鼠标位置。', '可以让软键盘随文本光标自动弹出。接入实体键盘时，互会暂停自动弹出。'],
+      ['接上键盘和鼠标', '在「我的 Mac」查看外接设备状态。进入「键盘与指针」可以调整指针速度、反转滚动方向，或在本机测试键盘盖触控板和外接键盘。'],
+    ],
+    en: [
+      'Connect to a Mac from Android',
+      'Hu Remote runs on phones and tablets with Android 11 or later. Check in from your phone or attach a keyboard and mouse to your tablet to edit a document on your Mac.',
+      ['Prepare both devices', 'Download the Android APK from this page. On your Mac, go to System Settings → General → Sharing. Turn on Screen Sharing and allow the account you will use. Your Mac needs no extra software.'],
+      ['Find your Mac', 'Join the same local network as the Mac. Open My Mac and select the computer from the local list, or tap Add Mac to enter its IP address or hostname.', 'Check the address before entering your Mac account name and password. Use the original screen to continue working in open windows. A Mac with Apple silicon and macOS 14 or later also supports a high-performance virtual display.'],
+      ['Use the phone layout', 'On a phone, a translucent bottom bar replaces the tablet sidebar. Under Keyboard and Pointer, choose direct touch for tapping or trackpad mode for precise pointer movements.', 'You can have the on-screen keyboard appear when the app detects a text cursor. Connecting a physical keyboard pauses this behavior.'],
+      ['Add a keyboard and mouse', 'My Mac shows connected input devices. Open Keyboard and Pointer to set pointer speed, reverse scrolling or test an external keyboard and trackpad locally.'],
+    ],
+  },
+  {
+    slug: 'tablet-trackpad', screen: 'tablet-input',
+    zh: [
+      '用小米平板键盘盖切换 Mac 桌面',
+      '在 Android 平板上，先用本机自测确认触控板能识别几根手指。手势是否可用取决于键盘盖、系统版本，以及系统会把哪些动作交给互。',
+      ['确认触控板接管设置', '接上键盘盖，在「键盘与指针 → 触控板自测」试试双指和三指滑动。确认「会话中自动接管触控板」已开启。部分设备默认开启此项，实际状态以你的设备为准。', '需要回到 Android 操作时，按 Esc 释放已接管的触控板。'],
+      ['用三指切换桌面和窗口', '默认三指左右滑切换 Mac 桌面，上滑打开调度中心，下滑查看当前应用的窗口。请先确认 Mac 上有多个桌面可切换。', '偏好三指拖动时，可选「三指拖移，四指切换桌面」。如果系统只交给互较少的触点，先试试默认设置。'],
+      ['用双指滚动和缩放', '双指滑动滚动页面，也可以反转滚动方向。捏合默认向 Mac 应用发送缩放快捷键，效果取决于应用是否支持。只想放大平板上的画面时，打开「捏合仅缩放本地画面」。'],
+      ['调整外接键盘', 'Win 对应 Command，Alt 对应 Option。需要时可以交换 Alt 和 Win 的位置，或打开「Ctrl 发送 ⌘」。先在「快捷键自测」确认实际按键。部分系统快捷键可能由 Android 保留。'],
+    ],
+    en: [
+      'Switch Mac desktops with a Xiaomi Pad keyboard cover',
+      'Start with the local trackpad test to see how many fingers your tablet reports. Available gestures depend on your keyboard cover, Android version and the events the system passes to Hu Remote.',
+      ['Check trackpad capture', 'Attach the keyboard cover, open Keyboard and Pointer, then try two- and three-finger swipes in the trackpad test. Check that automatic trackpad capture is on for remote sessions. Some devices enable it by default.', 'Press Esc to release the captured trackpad and return control to Android.'],
+      ['Move between desktops and windows', 'By default, a three-finger swipe left or right changes Mac desktops. Swipe up for Mission Control or down to see windows in the current app. Make sure the Mac has more than one desktop.', 'If you prefer three-finger dragging, you can switch desktops with four fingers instead. Use the default gestures if your tablet reports fewer touch points.'],
+      ['Scroll and zoom with two fingers', 'Slide two fingers to scroll. You can reverse the direction. Pinching normally sends zoom shortcuts to the active Mac app, so the result depends on that app. Choose local-only zoom to magnify the tablet view.'],
+      ['Adjust external keys', 'Win maps to Command and Alt to Option. Swap Alt and Win or map Ctrl to Command if needed. Check the mapping with the local shortcut test. Android may reserve some system shortcuts.'],
+    ],
+  },
+  {
     slug: 'windows-to-mac', screen: 'connect',
     zh: [
       '用 Windows 远程控制 Mac',

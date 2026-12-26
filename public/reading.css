@@ -24,6 +24,10 @@ figure img { width:100%; height:auto; display:block; border-radius:15px; box-sha
 figure a { display:block; cursor:zoom-in }
 figcaption { margin-top:16px; font-size:13px; text-align:center; color:#9da8c2 }
 aside { padding:24px 0; gap:12px 26px; flex-wrap:wrap }
+.downloads { border-top:1px solid #d0d5ff21; gap:12px 22px }
+.downloads strong { color:#eef4ff }
+.downloads a { padding:7px 0 }
+@media(max-width:560px) { .downloads { gap:5px 14px; font-size:13px } .downloads strong { flex-basis:100% } }
 ul { list-style:none; padding:0; margin:24px 0 }
 li { border-top:1px solid #d0d5ff21 }
 li a,footer { justify-content:space-between }

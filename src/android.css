@@ -1,0 +1,102 @@
+/* Android trackpad guide */
+.mobile-feature {
+  margin-top: clamp(110px, 11vw, 168px); display: grid; align-items: center;
+  grid-template-columns: 54fr 39fr; column-gap: 7%;
+}
+.mobile-copy { grid-area: 1 / 2 }
+.mobile-copy h2 { font-size: clamp(36px, 3.8vw, 56px) }
+html:lang(en) .mobile-copy h2 { font-size: clamp(29px, 3.1vw, 47px) }
+.mobile-copy p { font-size: clamp(16px, 1.32vw, 18px); line-height: 1.8; margin-top: 20px }
+.gesture-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 24px }
+.gesture-choices button {
+  display: flex; align-items: center; gap: 10px; border: 1px solid var(--line);
+  border-radius: 15px; background: var(--glass); min-height: 50px; padding: 8px 12px;
+  color: #bec8e2; font-size: 14px; text-align: left; line-height: 1.25;
+  transition: border-color .25s, box-shadow .25s, color .25s, background .25s;
+}
+.gesture-choices button span {
+  flex: none; display: grid; place-items: center; min-width: 30px; height: 26px; line-height: 1;
+  font-size: 17px; background: #bfd5ff12; border-radius: 7px; border: 1px solid #c4daff22;
+}
+.gesture-choices button:last-child span { font-size: 12px }
+.gesture-choices button:is(:hover,[aria-pressed="true"]) { color: white; border-color: #9fbdff66 }
+.gesture-choices button[aria-pressed="true"] {
+  background: linear-gradient(115deg,#3d609b69,#6c65c131);
+  box-shadow: inset 0 1px 1px #cedeec22, 0 0 26px #6b96eb13;
+}
+.mobile-copy .gesture-hint { font-size: 15px; margin-top: 14px; color: #cedcf7; min-height: 5.4em }
+.mobile-copy .more { margin-top: 4px }
+.tablet-demo { position: relative; isolation: isolate; container-type: inline-size; grid-area: 1 / 1; padding-block: 4% }
+.tablet-demo::before {
+  content: ""; position: absolute; inset: -14%; z-index: -1;
+  background: radial-gradient(ellipse closest-side at 28% 40%,#407aff50,transparent),
+              radial-gradient(ellipse closest-side at 60% 52%,#8b6bff55,transparent);
+  filter: blur(35px);
+}
+.tablet-case {
+  position: relative; width: 91%; margin-inline: auto; padding: 1.72%; border-radius: 4cqw;
+  background: #0b0d16; box-shadow: 0 0 0 1px #01020b, 0 0 0 2px #858ca8, inset 0 0 0 2px #323745, 0 22px 54px #060510ad;
+}
+.tablet-case::before {
+  content: ""; position: absolute; top: 1.25%; left: calc(50% - .4cqw); width: .8cqw; aspect-ratio: 1;
+  background: #1e2636; border-radius: 50%;
+}
+.tablet-case .image-link { border-radius: 2.5cqw }
+.tablet-case img { display: block; width: 100%; height: auto; border-radius: inherit }
+.keyboard-cover {
+  position: relative; margin: 1.2% auto 0; width: 92%; padding: 2% 3% 1.3%;
+  transform-origin: center top; transform: perspective(150cqw) rotateX(28deg);
+  border-radius: 1.8cqw 1.8cqw 3.2cqw 3.2cqw; border: 1px solid #a8b4d861;
+  background: linear-gradient(160deg,#30384c,#191e2e 56%,#29293a); box-shadow: 0 .55cqw #171c29,0 4cqw 8cqw #030614;
+}
+.cover-keys { display: grid; gap: .6cqw }
+.cover-keys div { display: flex; gap: .65cqw }
+.cover-keys i {
+  flex: 1; height: 3.55cqw; border-radius: .82cqw; background: linear-gradient(#111725,#0c0f1c);
+  box-shadow: inset 0 1px #ffffff22, 0 1px 0 #ffffff24; display: grid; place-items: center;
+  font: normal 500 1.9cqw/1 sans-serif; color: #a8b0c5;
+}
+.cover-keys div:nth-child(2) i:first-child, .cover-keys div:nth-child(3) i:last-child { flex: 1.6 }
+.cover-keys div:last-child i:nth-child(4) { flex: 6.5 }
+.pad-surface {
+  margin: 1.6% auto 0; width: 36%; height: 14.5cqw; display: grid; place-items: center;
+  border: 1px solid #a8c6ff70; border-radius: 1.7cqw; background: linear-gradient(#657ee423,#8ae0fe0e);
+  box-shadow: inset 0 2px 7px #03061575;
+}
+.pad-fingers { display: flex; gap: 1.3cqw }
+.pad-fingers b { border-radius: 50%; width: 2.7cqw; aspect-ratio: 1; background: #dbefff; box-shadow: 0 0 1.8cqw #7bceff }
+[data-mode="release"] .pad-fingers { visibility: hidden }
+[data-mode="release"] .cover-keys div:first-child i:first-child { color: white; box-shadow: 0 0 1.7cqw #599dff; background: #547eda }
+@media (prefers-reduced-motion: no-preference) {
+  .pad-fingers { animation: finger-shift 2.1s ease-in-out 2 both }
+  [data-mode="spaces"] .pad-fingers { --dx: 7cqw }
+  [data-mode="mission"] .pad-fingers { --dy: -4.1cqw }
+  [data-mode="scroll"] .pad-fingers { --dy: 4.1cqw }
+}
+@keyframes finger-shift {
+  0%,100% { transform: translate(0,0) }
+  22% { transform: translate(calc(-1 * var(--dx,0px)),calc(-1 * var(--dy,0px))) }
+  67%,80% { transform: translate(var(--dx,0px),var(--dy,0px)) }
+}
+.mobile-details { grid-column: 1/-1; display: grid; grid-template-columns: 1fr 1fr; gap: 8%; margin-block: 54px 30px }
+.mobile-details h3 { font-size: clamp(21px,2vw,28px) }
+.mobile-details p { margin-top: 12px; font-size: 16px; line-height: 1.8 }
+@media(max-width:1000px) {
+  .mobile-feature { grid-template-columns: 49fr 47fr; column-gap: 4% }
+  .gesture-choices button { padding-inline: 10px; gap: 7px; font-size: 13px }
+}
+@media(max-width:760px) {
+  .mobile-feature { grid-template-columns: minmax(0,1fr); margin-top: 92px }
+  .mobile-copy { grid-area: 1/1; text-align: center }
+  .tablet-demo { grid-area: 2/1; width: min(100%,490px); margin: 28px auto 0 }
+  .gesture-choices { max-width: 420px; margin-inline: auto }
+  .gesture-choices button { justify-content: center }
+  .mobile-details { gap: 25px; grid-template-columns: 1fr; margin-block: 26px 20px }
+  .mobile-copy p, .mobile-details p { font-size: 15px }
+  .mobile-copy .gesture-hint { min-height: 3.6em }
+}
+@media(max-width:390px) {
+  .gesture-choices button { font-size: 12px; padding-inline: 5px; gap: 4px }
+  .gesture-choices button span { min-width: 25px }
+  .mobile-copy .gesture-hint { min-height: 5.4em }
+}

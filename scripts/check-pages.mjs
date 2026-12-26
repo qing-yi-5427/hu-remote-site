@@ -1,28 +1,33 @@
 import assert from 'node:assert/strict';
-import { readFile, stat } from 'node:fs/promises';
+import { readFile, stat, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
-import { site, pageURL, download, repo } from './metadata.mjs';
+import { site, pageURL, download, androidDownload, checksums, version, repo } from './metadata.mjs';
 import { articles } from './articles.mjs';
 
 const base = new URL(process.env.SITE_URL || new URL('../dist/',import.meta.url));
 const latest = repo + '/releases/latest';
-assert.equal(download, latest + '/download/hu-remote.exe');
+const assets = repo + '/releases/download/v' + version;
+assert.equal(download, assets + '/hu-remote.exe');
+assert.equal(androidDownload, assets + '/hu-android-' + version + '.apk');
+assert.equal(checksums, assets + '/SHA256SUMS.txt');
 const local = base.protocol === 'file:';
 const paths = ['', 'guides/', ...articles.map(a=>'guides/'+a.slug+'/')];
 const urls = [false,true].flatMap(en => paths.map(path => pageURL(en,path)));
 const sitemap = await readFile('dist/sitemap.xml','utf8');
 assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]),urls);
 if(new URL(site).pathname === '/') {
+  assert.equal((await stat('dist/.nojekyll')).isFile(),true);
   assert.equal((await readFile('dist/CNAME','utf8')).trim(),new URL(site).hostname);
   assert.ok((await readFile('dist/robots.txt','utf8')).includes('Sitemap: '+site+'sitemap.xml'));
 }
 const errors = [];
-const browser = await chromium.launch({channel:'msedge'});
-const out = new URL('../qa-output/',import.meta.url);
+const browser = await chromium.launch({channel:'msedge', args:['--disable-background-networking']});
+const out = new URL('../qa-output/v'+version+'/',import.meta.url);
+await mkdir(out, {recursive:true});
 const shot = (page,name) => page.screenshot({path:fileURLToPath(new URL(name+'.png',out))});
 try {
-  const page = await browser.newPage({viewport:{width:1280,height:880},reducedMotion:'reduce'});
+  const page = await browser.newPage({offline:local,viewport:{width:1280,height:880},reducedMotion:'reduce'});
   page.on('pageerror',e=>errors.push(e.message));
   page.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
   page.on('console',e=>{if(e.type()==='error')errors.push(e.text())});
@@ -44,14 +49,21 @@ try {
     const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
     assert.equal(schema.url,expected);
     const links = await page.locator('a').evaluateAll(aa=>aa.map(a=>a.href));
-    assert.deepEqual(links.filter(url=>url.endsWith('.exe')), Array(path ? 1 : 3).fill(download));
-    assert.doesNotMatch(html, /\/releases\/(?:tag|download)\//);
+    assert.deepEqual(links.filter(url=>url.endsWith('.exe')), Array(path ? 1 : 2).fill(download));
+    assert.deepEqual(links.filter(url=>url.endsWith('.apk')), Array(path ? 1 : 2).fill(androidDownload));
+    assert.deepEqual(links.filter(url=>url.endsWith('/SHA256SUMS.txt')), [checksums]);
+    assert.doesNotMatch(html, /-(?:preview|debug)\.apk/i);
+    const share = await page.locator('meta[property="og:image"]').getAttribute('content');
+    assert.ok(share.startsWith(site) && (await stat('dist/'+share.slice(site.length))).isFile());
+    assert.ok((await page.locator('meta[property="og:image:alt"]').getAttribute('content')).length > 8);
     if (!path) {
-      assert.equal(schema.downloadUrl, download);
-      assert.ok(!('softwareVersion' in schema));
+      assert.deepEqual(schema.downloadUrl, [download,androidDownload]);
+      assert.equal(schema.softwareVersion,version);
+      assert.deepEqual(schema.operatingSystem,['Windows x64','Android 11+']);
+      assert.equal(schema.screenshot.length,4);
       assert.ok(html.includes('href="'+latest+'"'));
       assert.equal(await page.locator('.release').getAttribute('href'), latest);
-      assert.match(await page.locator('.release').innerText(), en ? /Latest release/ : /最新正式版/);
+      assert.match(await page.locator('.release').innerText(), en ? /New on Android/ : /新增 Android 版/);
     }
     const langLink = await page.locator('a.language').evaluate(a=>a.href);
     assert.equal(langLink,new URL(pageURL(!en,path).slice(site.length),base).href);

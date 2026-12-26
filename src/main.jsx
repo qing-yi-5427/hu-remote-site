@@ -1,12 +1,15 @@
 import { en, root } from './locale.js';
 import { useEffect, useRef, useState } from 'react';
-import { Download, GitHubMark, Icon, Wordmark, repo, download } from './ui.jsx';
+import { Download, GitHubMark, Icon, Wordmark, repo } from './ui.jsx';
+import { version, checksums } from './releases.js';
+import { Android } from './android.jsx';
 import { Hero, Preview } from './tour.jsx';
 import { Features, Setup, Questions } from './sections.jsx';
 import './style.css';
 
 const pages = [
-  ['tour', (en ? "Tour" : '界面导览')], ['features', (en ? "Features" : '功能亮点')], ['setup', (en ? "Setup" : '连接指南')], ['faq', (en ? "FAQ" : '常见问题')],
+  ['tour', en ? 'Tour' : '界面导览'], ['android', 'Android'], ['features', 'Windows'],
+  ['setup', en ? 'Setup' : '连接指南'], ['faq', en ? 'FAQ' : '常见问题'],
 ];
 
 function Header() {
@@ -62,7 +65,7 @@ function Header() {
       <div className="header-actions">
         <a className="language" href={en ? '../' : './en/'} hrefLang={en ? 'zh-Hans' : 'en'} lang={en ? 'zh' : 'en'}>{en ? '中文' : 'EN'}</a>
         <a className="github" href={repo} aria-label={en ? "View source on GitHub" : "在 GitHub 查看源码"}><GitHubMark/></a>
-        <a className="quick-download" href={download}><Icon name="down" size={16}/>{en ? "Download" : "下载"}</a>
+        <a className="quick-download" href="#download"><Icon name="down" size={16}/>{en ? "Download" : "下载"}</a>
       </div>
     </div>
   </header>;
@@ -72,9 +75,13 @@ function End() {
   return <>
     <section className="finish" id="download" aria-labelledby="download-title">
       <img width="86" height="86" src={root + "hu-blue.png"} alt="" loading="lazy"/>
-      <h2 id="download-title">{en ? "Bring your Mac to Windows." : "下一次，就在 Windows 上打开 Mac。"}</h2>
-      <p>{en ? "Windows x64 · hu-remote.exe · No installer" : "Windows x64 · hu-remote.exe · 下载即用"}</p>
-      <div className="actions"><Download/><a className="btn glass" href={repo}><GitHubMark/>{en ? "Source code" : "查看源码"}</a></div>
+      <h2 id="download-title">{en ? "Download Hu Remote" : "下载互"} v{version}</h2>
+      <p>{en ? "A portable EXE for Windows or an APK for Android phones and tablets." : "Windows 单文件版，双击即用。Android 正式版 APK 适用于手机和平板。"}</p>
+      <div className="actions"><Download/><Download android/></div>
+      <div className="download-links">
+        <a href={checksums}>{en ? "SHA-256 checksums" : "SHA-256 校验值"}<Icon name="down" size={15}/></a>
+        <a href={repo}><GitHubMark/>{en ? "Source code" : "查看源码"}</a>
+      </div>
     </section>
     <footer className="wrap">
       <Wordmark/>
@@ -105,6 +112,7 @@ export function App() {
     <Header/>
     <main id="main" tabIndex="-1">
       <Hero onPreview={show}/>
+      <Android onPreview={show}/>
       <Features/>
       <Setup onPreview={show}/>
       <Questions/>

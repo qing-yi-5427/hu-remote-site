@@ -1,7 +1,7 @@
 import { en, root } from './locale.js';
-import { download } from './releases.js';
+import { androidDownload, download } from './releases.js';
 
-export { repo, download, release } from './releases.js';
+export { repo, release } from './releases.js';
 
 export function GitHubMark() {
   // GitHub’s official mark-github-24 from Primer Octicons.
@@ -11,6 +11,9 @@ export function GitHubMark() {
 }
 
 const glyphs = {
+  android: <><path fill="currentColor" stroke="none" fillRule="evenodd" d="M1 18a11 11 0 0 1 22 0H1Zm6.2-5.8a1 1 0 1 0 0 2 1 1 0 1 0 0-2Zm9.6 0a1 1 0 1 0 0 2 1 1 0 1 0 0-2Z"/><path d="M4.5 4.2 7 8.3m12.5-4.1L17 8.3"/></>,
+  tablet: <><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 17h4"/></>,
+  keyboard: <><rect x="1.5" y="5" width="21" height="14" rx="3"/><path d="M5 9h.2m3.3 0h.2m3.3 0h.2m3.3 0h.2m3.3 0h.2M5 12h.2m3.3 0h.2m3.3 0h.2m3.3 0h.2m3.3 0h.2M8.5 15.5h7"/></>,
   windows: <path fill="currentColor" stroke="none" d="M2 2h9.35v9.35H2zm10.65 0H22v9.35h-9.35zM2 12.65h9.35V22H2zm10.65 0H22V22h-9.35z"/>,
   play: <path fill="currentColor" stroke="none" d="M6 4.8a1.3 1.3 0 0 1 2-1.1l12 7.2a1.3 1.3 0 0 1 0 2.2L8 20.3a1.3 1.3 0 0 1-2-1.1Z"/>,
   pause: <path fill="currentColor" stroke="none" d="M5 4h5v16H5zm9 0h5v16h-5z"/>,
@@ -43,8 +46,11 @@ export function Wordmark() {
   </a>;
 }
 
-export function Download() {
-  return <a className="btn primary" href={download}>
-    <Icon name="windows" size={20}/>{en ? "Get for Windows" : "下载 Windows 版"}
+export function Download({ android = false }) {
+  const platform = android ? 'Android 11+' : 'Windows x64';
+  const file = android ? 'APK' : 'EXE';
+  return <a className={'btn ' + (android ? 'glass android-download' : 'primary')} href={android ? androidDownload : download}
+    aria-label={`${en ? 'Download' : '下载'} ${platform} ${file}`}>
+    <Icon name={android ? 'android' : 'windows'} size={19}/>{platform}<Icon name="down" size={16}/>
   </a>;
 }

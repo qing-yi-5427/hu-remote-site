@@ -3,11 +3,11 @@ import { mkdir, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { chromium, firefox, webkit } from 'playwright';
 
-import { site, repo as product, download as exe } from './metadata.mjs';
+import { version, site, repo as product, download as exe, androidDownload, checksums } from './metadata.mjs';
+import { capture } from '../src/captures.js';
 const built = new URL('../dist/index.html', import.meta.url);
 const target = process.env.SITE_URL ?? built.href;
-const out = new URL('../qa-output/', import.meta.url);
-const { version } = JSON.parse(await readFile(new URL('../package.json', import.meta.url)));
+const out = new URL('../qa-output/v'+version+'/', import.meta.url);
 const html = await readFile(built, 'utf8');
 assert.doesNotMatch(html, /<script[^>]+\bsrc=|<link[^>]+rel=["']stylesheet/i);
 assert.match(html, /高性能虚拟屏/);
@@ -20,7 +20,7 @@ await mkdir(out, { recursive: true });
 
 async function visit(browser, width, height, options = {}) {
   const errors = [];
-  const page = await browser.newPage({ viewport: { width, height }, ...options });
+  const page = await browser.newPage({ viewport: { width, height }, offline: target.startsWith('file:'), ...options });
   page.setDefaultTimeout(9000);
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
@@ -56,21 +56,25 @@ async function layout(page) {
   assert.equal(report.width, page.viewportSize().width);
   assert.deepEqual(report.overflows, []);
   assert.deepEqual(report.missing, []);
-  assert.equal(report.heading, '在Windows上打开Mac');
+  assert.equal(report.heading, '用Windows或Android远程控制Mac');
 }
 
 async function home(page) {
   await layout(page);
-  assert.match(await page.title(), /互.*Windows.*Mac/);
+  assert.match(await page.title(), /互.*Windows.*Android.*Mac/);
   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), site);
-  assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'), site + 'share.jpg');
+  assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'), site + capture('tablet-home').src);
   const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
-  assert.equal(schema.downloadUrl, exe);
+  assert.deepEqual(schema.downloadUrl, [exe, androidDownload]);
+  assert.equal(schema.softwareVersion, version);
+  assert.equal(await page.locator('.quick-download').getAttribute('href'), '#download');
+  assert.equal(await page.locator('.download-links a').first().getAttribute('href'), checksums);
   assert.equal(await page.locator('.release').getAttribute('href'), product + '/releases/latest');
-  assert.match(await page.locator('.release').innerText(), /最新正式版/);
+  assert.match(await page.locator('.release').innerText(), /新增 Android 版/);
   assert.equal(await page.getByRole('link', { name: '在 GitHub 查看源码' }).getAttribute('href'), product);
   const downloads = page.locator('a[href$="/hu-remote.exe"]');
-  assert.deepEqual(await downloads.evaluateAll(links => links.map(a => a.href)), [exe, exe, exe]);
+  assert.deepEqual(await downloads.evaluateAll(links => links.map(a => a.href)), [exe, exe]);
+  assert.deepEqual(await page.locator('.android-download').evaluateAll(links => links.map(a => a.href)), [androidDownload, androidDownload]);
   for (const el of [page.locator('h1'), page.locator('.intro .primary')]) {
     const box = await el.boundingBox();
     assert.ok(box && box.y > 0 && box.y + box.height <= page.viewportSize().height);
@@ -81,8 +85,8 @@ async function home(page) {
     path: img.getAttribute('src'), width: img.naturalWidth, height: img.naturalHeight,
     dw: +img.getAttribute('width'), dh: +img.getAttribute('height'),
   })));
-  assert.equal(images.length, 4);
-  assert.deepEqual(images.map(i=>i.path), ['screen','original','virtual','connect'].map(name=>'./screenshots/'+version+'/'+name+'.webp'));
+  assert.equal(images.length, 5);
+  assert.deepEqual(images.map(i=>i.path), ['screen','tablet-home','original','virtual','connect'].map(name=>capture(name,'./').src));
   for (const { width, height, dw, dh, path } of images) assert.deepEqual([width,height], [dw,dh], path);
   assert.equal(await page.locator('.brand img').count(), 2);
   assert.equal(await page.locator('#setup li').count(), 3);
@@ -98,7 +102,9 @@ async function staticPage(browser, engine) {
   const page = await visit(browser, 390, 844, { javaScriptEnabled: false });
   await home(page);
   assert.equal(await page.locator('.tour-controls').isVisible(), false);
-  assert.equal(await page.locator('.static-slides details').count(), 3);
+  assert.equal(await page.locator('.gesture-choices').isVisible(), false);
+  assert.match(await page.locator('.gesture-hint').innerText(), /切换[\s\S]*调度中心[\s\S]*双指[\s\S]*Esc/);
+  assert.equal(await page.locator('.static-slides details').count(), 4);
   await page.locator('.static-slides summary').first().click();
   await page.locator('.static-slides a').first().waitFor();
   await page.locator('#faq summary').first().click();
@@ -130,18 +136,18 @@ async function desktop(browser, engine) {
   assert.equal(new URL(page.url()).hash, '#tour');
   await page.getByRole('button', {name:'停止导览'}).waitFor();
   // Advance the slide timer without waiting through the entire presentation.
-  for (const name of ['Mac 原屏', '会话工具', '连接首页']) {
+  for (const name of ['平板', '原屏', '工具', '连接']) {
     await page.locator('.time').evaluate(el => el.getAnimations()[0].finish());
     await page.getByRole('tab', {name, selected:true}).waitFor();
   }
   await page.locator('.time').evaluate(el => el.getAnimations()[0].finish());
   await page.getByRole('button', {name:'播放导览'}).waitFor();
-  const tab = page.getByRole('tab',{name:'连接首页'});
+  const tab = page.getByRole('tab',{name:'连接', exact:true});
   await tab.focus();
   await page.keyboard.press('ArrowRight');
   await page.getByRole('tab',{name:'虚拟屏',selected:true}).waitFor();
   await page.keyboard.press('ArrowRight');
-  assert.equal(await page.locator(':focus').textContent(), 'Mac 原屏');
+  assert.equal(await page.locator(':focus').textContent(), '平板');
   await page.keyboard.press('End');
   await page.locator('#tab-connect:focus').waitFor();
   await page.keyboard.press('Home');
@@ -160,6 +166,17 @@ async function desktop(browser, engine) {
     await dialog.waitFor({state:'hidden'});
     assert.ok(await opener.evaluate(el=>el===document.activeElement));
   }
+  for (const [mode, check] of [['mission', /调度中心/], ['scroll', /双指/], ['release', /Esc/], ['spaces', /切换/]]) {
+    const i = ['spaces','mission','scroll','release'].indexOf(mode);
+    const trigger = page.locator('.gesture-choices button').nth(i);
+    await trigger.click();
+    assert.equal(await trigger.getAttribute('aria-pressed'),'true');
+    assert.equal(await page.locator('.keyboard-cover').getAttribute('data-mode'),mode);
+    assert.match(await page.locator('.gesture-hint').innerText(),check);
+  }
+  await page.locator('.tablet-demo .image-link').click();
+  await page.getByRole('dialog',{name:'键盘与指针'}).waitFor();
+  await page.keyboard.press('Escape');
   for (const mode of ['full', 'mini', 'window']) {
     const i = ['window','full','mini'].indexOf(mode);
     await page.locator('.switcher button').nth(i).click();
@@ -182,11 +199,11 @@ async function desktop(browser, engine) {
   await page.getByRole('button',{name:/切换文件传输方向/}).click();
   assert.match(await page.locator('.files').innerText(),/另存到 Windows/);
   await page.locator('#setup .image-link').click();
-  await page.getByRole('dialog',{name:'连接首页'}).waitFor();
+  await page.getByRole('dialog',{name:'连接', exact:true}).waitFor();
   await page.keyboard.press('Escape');
   const faq = page.locator('#faq');
   for (const summary of await faq.locator('summary').all()) await summary.click();
-  assert.equal(await faq.locator('details[open]').count(), 8);
+  assert.equal(await faq.locator('details[open]').count(), 10);
   assert.match(await faq.innerText(), /HEVC 4:4:4（实验）/);
   assert.match(await faq.innerText(), /v0\.2\.6[\s\S]*52\.79/);
   await faq.getByRole('slider').focus();
@@ -208,6 +225,9 @@ async function touch(browser, engine) {
   const page = await visit(browser, 390, 844, { isMobile:engine !== 'firefox', hasTouch:true, reducedMotion:'reduce' });
   await home(page);
   await screenshot(page, engine + '-phone');
+  await page.locator('.phone-frame .image-link').tap();
+  await page.getByRole('dialog',{name:'Android 手机'}).waitFor();
+  await page.getByRole('button',{name:'关闭'}).tap();
   await page.locator('.menu-btn').tap();
   await page.getByRole('link',{name:'界面导览',exact:true}).tap();
   assert.equal(await page.locator('.menu-btn').getAttribute('aria-expanded'), 'false');
@@ -220,8 +240,8 @@ async function touch(browser, engine) {
   await dialog.getByRole('button',{name:'适应窗口'}).tap();
   assert.ok((await dialog.locator('img').boundingBox()).width <=390);
   await dialog.getByRole('button',{name:'关闭'}).tap();
-  await page.getByRole('tab',{name:'会话工具'}).tap();
-  await page.getByRole('tab',{name:'会话工具',selected:true}).waitFor();
+  await page.getByRole('tab',{name:'工具'}).tap();
+  await page.getByRole('tab',{name:'工具',selected:true}).waitFor();
   await page.setViewportSize({width:320,height:720});
   await page.locator('.menu-btn').tap();
   await page.getByRole('link',{name:'常见问题',exact:true}).tap();

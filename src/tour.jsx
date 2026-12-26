@@ -1,37 +1,49 @@
 import { en, root } from './locale.js';
 import { useEffect, useRef, useState } from 'react';
-import { version } from '../package.json';
+import { version } from './releases.js';
+import { capture } from './captures.js';
 import { Icon, Download, release } from './ui.jsx';
 import { Aurora } from './light.jsx';
 
 const slides = [
   {
-    name: (en ? "Virtual" : '虚拟屏'), image: 'screen', icon: 'virtual', width: 1680, height: 1080,
+    name: (en ? "Virtual" : '虚拟屏'), image: 'screen', icon: 'virtual',
     alt: (en ? "Hu Remote showing a virtual Mac display with widgets, a calendar and the Dock on Windows" : '互的高性能虚拟屏窗口，Windows 工具栏下方是带有天气、日历和程序坞的 Mac 演示桌面'),
     title: (en ? "Give your Mac another screen" : '给 Mac 另开一块屏幕'), copy: (en ? "Choose a virtual display that follows the window. Resize it on Windows and the Mac desktop adapts." : '选择「随窗口创建虚拟屏」，远程桌面会跟着 Windows 窗口一起调整。'),
     origin: '100% 0%', zoom: 1.53,
   },
   {
-    name: (en ? "Original" : 'Mac 原屏'), image: 'original', icon: 'monitor', width: 1500, height: 975,
+    name: en ? 'Tablet' : '平板', image: 'tablet-home', icon: 'tablet',
+    alt: en ? 'Hu Remote on an Android tablet with a Mac list, local discovery and the status of connected input devices' : 'Android 平板上的「我的 Mac」，可添加 Mac、查找局域网设备并查看外接键鼠状态',
+    title: en ? 'Connect from your tablet' : '从平板连接 Mac',
+    copy: en ? 'Find your Mac on the local network and check your keyboard, trackpad and mouse before you connect.' : '在「我的 Mac」找到局域网设备。连接之前，先看一眼键盘、触控板和鼠标的状态。',
+    origin: '30% 77%', zoom: 1.56,
+  },
+  {
+    name: (en ? "Original" : '原屏'), image: 'original', icon: 'monitor',
     alt: (en ? "The original display viewer with a code editor open on a Mac mini" : '原屏查看器显示 Mac mini 现有桌面和打开的代码编辑器'),
     title: (en ? "Pick up where you left off" : '接着用已经打开的桌面'), copy: (en ? "Keep the resolution and layout of the existing Mac desktop. This also works with Intel Macs." : '选择「使用 Mac 原屏」，保留 Mac 的分辨率和窗口布局，Intel Mac 也能用。'),
     origin: '50% 59%', zoom: 1.38,
   },
   {
-    name: (en ? "Tools" : '会话工具'), image: 'virtual', icon: 'tools', width: 1680, height: 1080,
+    name: (en ? "Tools" : '工具'), image: 'virtual', icon: 'tools',
     alt: (en ? "The session tools menu with file transfer, clipboard and diagnostics" : '虚拟屏的工具菜单中有发送文件、接收文件、剪贴板和会话诊断等选项'),
     title: (en ? "Move work between computers" : '在两台电脑之间传内容'), copy: (en ? "Open Tools to send files, share text and images or check network and video diagnostics." : '打开「工具」收发文件、传递文字和图片，或在「会话诊断」里查看画面和网络状态。'),
     origin: '100% 0%', zoom: 1.84,
   },
   {
-    name: (en ? "Connect" : '连接首页'), image: 'connect', icon: 'connect', width: 1433, height: 915,
+    name: (en ? "Connect" : '连接'), image: 'connect', icon: 'connect',
     alt: (en ? "The connection window with saved devices, display options and sign-in fields" : '互的连接首页，左侧为设备列表，右侧可选择显示方式和填写 Mac 登录信息'),
     title: (en ? "Save your Mac once" : '常用的 Mac，保存一次就够了'), copy: (en ? "Save the connection and reopen it from the sidebar. Each Mac keeps its own advanced settings." : '点「保存配置」后，下次从「已保存」打开。互会为每台 Mac 记住各自的高级设置。'),
     origin: '0% 0%', zoom: 1.69,
   },
-].map(item => ({ ...item, src: `${root}screenshots/${version}/${item.image}.webp` }));
+].map(item => ({ ...item, ...capture(item.image, root) }));
 
 export const connection = slides.find(slide => slide.image === 'connect');
+const phone = {
+  ...capture('phone-home', root), name: en ? 'Android phone' : 'Android 手机',
+  alt: en ? 'The Android phone layout with bottom navigation and an Add Mac button' : 'Android 手机版的添加 Mac 按钮与底部导航',
+};
 
 export function Preview({ item, onClose }) {
   const dialog = useRef(null);
@@ -127,14 +139,16 @@ export function Hero({ onPreview }) {
   return <section className="hero" aria-labelledby="hero-title">
     <Aurora/>
     <div className="intro">
-      <a className="release" href={release}><i/>{en ? "Latest release" : "最新正式版"}<span/>{en ? "What’s new" : "查看更新"}<Icon name="arrow" size={14}/></a>
-      <h1 id="hero-title">{en ? "Your Mac " : <>在 Windows 上<span className="comma">，</span></>}<span className="line">{en ? "on Windows" : "打开 Mac"}</span></h1>
-      <p>{en ? "Control a Mac on your local network. " : "一套键鼠，远程控制局域网里的 Mac。"}<span>{en ? "Use a 4K desktop and move files both ways." : "支持 4K 虚拟屏和双向文件传输。"}</span></p>
+      <a className="release" href={release}><i/>v{version}<span/>{en ? "New on Android" : "新增 Android 版"}<Icon name="arrow" size={14}/></a>
+      <h1 id="hero-title">{en ? 'Control your Mac ' : '用 Windows 或 Android'}<span className="line">{en ? 'from Windows or Android' : '远程控制 Mac'}</span></h1>
+      <p>{en ? 'Work on a 4K virtual display at your PC. ' : '在电脑上用 4K 虚拟屏，'}<span>{en ? 'Switch desktops with a swipe on your tablet or check in from your phone.' : '用平板触控板切换桌面，手机也能随时接手。'}</span></p>
       <div className="actions">
-        <Download/>
-        <a href="#tour" className="btn glass" onClick={start}><Icon name="play" size={17}/>{enhanced ? (en ? "Play tour" : '播放导览') : (en ? "Take a tour" : '界面导览')}</a>
+        <Download/><Download android/>
       </div>
-      <small>Windows x64 <span>·</span>{en ? " Portable " : " 双击即用 "}<span>·</span>{en ? " Nothing to install on Mac" : " Mac 端无需安装"}</small>
+      <div className="intro-more">
+        <small>{en ? "No extra app on your Mac" : "Mac 端无需安装"}</small>
+        <a href="#tour" onClick={start}><Icon name="play" size={13}/>{enhanced ? (en ? "Play tour" : '播放导览') : (en ? "Take a tour" : '界面导览')}</a>
+      </div>
     </div>
 
     <div className="tour" id="tour" ref={tour} tabIndex="-1" role="region" aria-label={en ? "Product tour" : "界面导览"}>
@@ -150,6 +164,11 @@ export function Hero({ onPreview }) {
           </ImageLink>
           {playing && <div className="time" key={slide.image} onAnimationEnd={next} />}
         </div>
+        {index === 0 && !playing && <div className="phone-frame">
+          <ImageLink item={phone} onPreview={onPreview}>
+            <img src={phone.src} width={phone.width} height={phone.height} alt={phone.alt} draggable="false"/>
+          </ImageLink>
+        </div>}
       </div>
       <div className="tour-controls" hidden={!enhanced}>
         <div role="tablist" aria-label={en ? "Choose a screen" : "切换界面"} onKeyDown={keys}>
@@ -175,7 +194,7 @@ export function Hero({ onPreview }) {
         {slides.slice(1).map(item => <details key={item.image}><summary>{item.name}</summary>
           <p>{item.copy}</p><a href={item.src}>{en ? "View " : "查看"}{item.name}{en ? " screenshot" : "截图"}</a></details>)}
       </div>
-      <small className="credit">{en ? "Screenshots show the Chinese interface and a simulated desktop" : "互的界面截图 · 桌面使用模拟内容"}</small>
+      <small className="credit">{en ? "Chinese UI · Android v0.3.0 pre-release build and Windows v0.2.24 · Simulated Mac desktop" : "Android v0.3.0 发布前测试界面与 Windows v0.2.24 截图 · Mac 桌面为模拟内容"}</small>
     </div>
   </section>;
 }
