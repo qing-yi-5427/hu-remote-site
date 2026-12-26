@@ -1,9 +1,7 @@
 import { en, root } from './locale.js';
-import { version } from '../package.json';
+import { download } from './releases.js';
 
-export const repo = 'https://github.com/qing-yi-5427/hu-remote';
-export const download = `${repo}/releases/latest/download/hu-remote.exe`;
-export const release = `${repo}/releases/tag/v${version}`;
+export { repo, download, release } from './releases.js';
 
 export function GitHubMark() {
   // GitHub’s official mark-github-24 from Primer Octicons.

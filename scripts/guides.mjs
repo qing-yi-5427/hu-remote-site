@@ -21,7 +21,7 @@ export async function renderGuides(en, folder, version) {
     const index = article ? '../' : './';
     const [title, summary, ...sections] = article ? article[locale] : [indexTitle,intro];
     const screen = article && 'screenshots/'+version+'/'+article.screen+'.webp';
-    const caption = en ? 'Hu Remote v'+version+' · Chinese interface, simulated desktop' : '互 v'+version+' · 演示界面，桌面内容为模拟数据';
+    const caption = en ? 'Chinese interface, simulated desktop' : '演示界面，桌面内容为模拟数据';
     const imgAlt = article && ({
       connect: en ? 'Connection window with display and sign-in options' : '连接到 Mac 的显示方式选项与账户输入区',
       original: en ? 'Original display with a code editor' : '原屏查看器与已打开的代码编辑器',
@@ -41,7 +41,7 @@ export async function renderGuides(en, folder, version) {
     const html = `<!doctype html><html lang="${en?'en':'zh-CN'}">
     <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#06070c">
-    ${head(en,path,title+' · Hu Remote',summary,version,screen || (en?'screenshots/'+version+'/screen.webp':'share.jpg'))}
+    ${head(en,path,title+' · Hu Remote',summary,screen || (en?'screenshots/'+version+'/screen.webp':'share.jpg'))}
     <link rel="icon" href="${root}hu-blue.ico">
     <link rel="stylesheet" href="${root}reading.css"></head>
     <body>

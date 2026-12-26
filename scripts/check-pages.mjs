@@ -2,10 +2,12 @@ import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
-import { site, pageURL, download } from './metadata.mjs';
+import { site, pageURL, download, repo } from './metadata.mjs';
 import { articles } from './articles.mjs';
 
 const base = new URL(process.env.SITE_URL || new URL('../dist/',import.meta.url));
+const latest = repo + '/releases/latest';
+assert.equal(download, latest + '/download/hu-remote.exe');
 const local = base.protocol === 'file:';
 const paths = ['', 'guides/', ...articles.map(a=>'guides/'+a.slug+'/')];
 const urls = [false,true].flatMap(en => paths.map(path => pageURL(en,path)));
@@ -42,7 +44,15 @@ try {
     const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
     assert.equal(schema.url,expected);
     const links = await page.locator('a').evaluateAll(aa=>aa.map(a=>a.href));
-    assert.ok(links.includes(download));
+    assert.deepEqual(links.filter(url=>url.endsWith('.exe')), Array(path ? 1 : 3).fill(download));
+    assert.doesNotMatch(html, /\/releases\/(?:tag|download)\//);
+    if (!path) {
+      assert.equal(schema.downloadUrl, download);
+      assert.ok(!('softwareVersion' in schema));
+      assert.ok(html.includes('href="'+latest+'"'));
+      assert.equal(await page.locator('.release').getAttribute('href'), latest);
+      assert.match(await page.locator('.release').innerText(), en ? /Latest release/ : /最新正式版/);
+    }
     const langLink = await page.locator('a.language').evaluate(a=>a.href);
     assert.equal(langLink,new URL(pageURL(!en,path).slice(site.length),base).href);
     for(const link of links){

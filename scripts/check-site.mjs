@@ -66,7 +66,8 @@ async function home(page) {
   assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'), site + 'share.jpg');
   const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
   assert.equal(schema.downloadUrl, exe);
-  assert.equal(await page.locator('.release').getAttribute('href'), product + '/releases/tag/v' + version);
+  assert.equal(await page.locator('.release').getAttribute('href'), product + '/releases/latest');
+  assert.match(await page.locator('.release').innerText(), /最新正式版/);
   assert.equal(await page.getByRole('link', { name: '在 GitHub 查看源码' }).getAttribute('href'), product);
   const downloads = page.locator('a[href$="/hu-remote.exe"]');
   assert.deepEqual(await downloads.evaluateAll(links => links.map(a => a.href)), [exe, exe, exe]);

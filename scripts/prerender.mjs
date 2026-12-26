@@ -31,7 +31,7 @@ for (const en of [false,true]) {
     const description = en
       ? 'Use built-in macOS Screen Sharing from a Windows PC on your local network. Choose the original screen or a 4K virtual display, and move files both ways.'
       : '在局域网用 Windows 远程控制 Mac 或 Mac mini。开启 macOS 自带的屏幕共享即可，Mac 端无需安装。支持原屏、4K 虚拟屏、Retina 和双向文件传输。';
-    html = html.replace(/<title>.*?<\/title>/, () => head(en, '', title, description, version, en ? 'screenshots/'+version+'/screen.webp' : 'share.jpg'))
+    html = html.replace(/<title>.*?<\/title>/, () => head(en, '', title, description, en ? 'screenshots/'+version+'/screen.webp' : 'share.jpg'))
       .replace(placeholder, () => '<div id="root">' + renderPage() + '</div>');
     await writeFile(folder + '/index.html', html);
     urls.push(pageURL(en), ...await renderGuides(en,folder,version));

@@ -1,18 +1,19 @@
+import { repo, download } from '../src/releases.js';
+
 export const site = process.env.HU_SITE || 'https://huremote.qyvega.top/';
 if (!/^https:\/\/[a-z0-9.-]+\/[a-z0-9-/]*$/i.test(site) || !site.endsWith('/')) throw Error('Expected a public HTTPS directory');
-export const repo = 'https://github.com/qing-yi-5427/hu-remote';
-export const download = repo + '/releases/latest/download/hu-remote.exe';
+export { repo, download };
 export const esc = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 export const pageURL = (en, path = '') => site + (en ? 'en/' : '') + path;
 
-export function head(en, path, title, description, version, image='share.jpg') {
+export function head(en, path, title, description, image='share.jpg') {
   const url = pageURL(en, path);
   const schema = {
     '@context':'https://schema.org', name: path ? title : 'Hu Remote', url, description,
     inLanguage: en ? 'en' : 'zh-Hans', image: site + image,
     ...(!path ? {
       '@type':'SoftwareApplication', alternateName:['互','hu-remote'], applicationCategory:'UtilitiesApplication',
-      operatingSystem:'Windows x64', softwareVersion:version, downloadUrl:download, sameAs:repo,
+      operatingSystem:'Windows x64', downloadUrl:download, sameAs:repo,
     } : {
       '@type': path === 'guides/' ? 'CollectionPage' : 'TechArticle',
       isPartOf:{'@type':'WebSite',name:'Hu Remote',url:pageURL(en)},

@@ -127,7 +127,7 @@ export function Hero({ onPreview }) {
   return <section className="hero" aria-labelledby="hero-title">
     <Aurora/>
     <div className="intro">
-      <a className="release" href={release}><i/> v{version}<span/>{en ? "What’s new" : "查看更新"}<Icon name="arrow" size={14}/></a>
+      <a className="release" href={release}><i/>{en ? "Latest release" : "最新正式版"}<span/>{en ? "What’s new" : "查看更新"}<Icon name="arrow" size={14}/></a>
       <h1 id="hero-title">{en ? "Your Mac " : <>在 Windows 上<span className="comma">，</span></>}<span className="line">{en ? "on Windows" : "打开 Mac"}</span></h1>
       <p>{en ? "Control a Mac on your local network. " : "一套键鼠，远程控制局域网里的 Mac。"}<span>{en ? "Use a 4K desktop and move files both ways." : "支持 4K 虚拟屏和双向文件传输。"}</span></p>
       <div className="actions">
@@ -175,7 +175,7 @@ export function Hero({ onPreview }) {
         {slides.slice(1).map(item => <details key={item.image}><summary>{item.name}</summary>
           <p>{item.copy}</p><a href={item.src}>{en ? "View " : "查看"}{item.name}{en ? " screenshot" : "截图"}</a></details>)}
       </div>
-      <small className="credit">{en ? `Hu Remote v${version} · Screenshots in Chinese with a simulated desktop` : `互 v${version} 界面截图 · 桌面使用模拟内容`}</small>
+      <small className="credit">{en ? "Screenshots show the Chinese interface and a simulated desktop" : "互的界面截图 · 桌面使用模拟内容"}</small>
     </div>
   </section>;
 }

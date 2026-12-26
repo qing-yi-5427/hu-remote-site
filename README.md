@@ -32,6 +32,7 @@ npm test
 
 ## 内容和发布
 
+- `src/releases.js` 统一维护中英文首页、指南和结构化数据的发布链接。「查看更新」指向 GitHub 的 `releases/latest`，下载入口指向 `releases/latest/download/hu-remote.exe`。应用新版本发布为 Latest 并保留同名文件即可，网站无需重新构建。截图版本仅用于素材路径和来源说明。
 - `src/aurora.frag` 负责光带与粒子，`src/light.jsx` 负责按需渲染。系统选择减少动态效果或设备无法使用 WebGL 时显示本地静态背景。
 - `src/tour.jsx` 展示应用界面，`src/sections.jsx` 包含交互示例、指南和问答。窗口大小和传输方向都在浏览器里演示，不会读写访客的文件和剪贴板。
 - 更新截图时同步修改 `package.json`、锁文件、`public/screenshots/<版本号>/` 和 `public/credits.txt`，核对版本说明和分享图片。仅使用隔离的空白配置和模拟桌面。历史实测的版本与日期独立于截图版本。
