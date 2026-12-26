@@ -7,7 +7,7 @@ import './android.css';
 
 const keyboard = {
   ...capture('tablet-input', root),
-  name: en ? 'Keyboard and pointer' : '键盘与指针',
+  name: en ? 'Input' : '键盘与指针',
   alt: en ? 'Android tablet settings for keyboard covers, trackpads, pointers and external keyboards' : 'Android 平板上的键盘盖触控板、鼠标和外接键盘设置',
 };
 
@@ -15,8 +15,8 @@ const keyboard = {
 const bindings = [
   ['spaces', en ? 'Switch desktops' : '切换桌面', '↔', en ? 'Swipe left or right with three fingers to move between Mac desktops.' : '三指左右滑，在 Mac 的不同桌面之间切换。'],
   ['mission', en ? 'Mission Control' : '调度中心', '↑', en ? 'Swipe up with three fingers for Mission Control. Swipe down for windows in the current app.' : '三指上滑打开调度中心，下滑查看当前应用的窗口。'],
-  ['scroll', en ? 'Scroll and zoom' : '滚动与缩放', '↕', en ? 'Scroll with two fingers. Pinch to send app zoom shortcuts or set it to zoom only the local view.' : '双指滑动滚动页面。捏合默认向 Mac 发送应用缩放快捷键，也可改成只缩放本地画面。'],
-  ['release', en ? 'Release trackpad' : '释放触控板', 'Esc', en ? 'Press Esc to release the captured trackpad and return control to Android.' : '按 Esc 释放已接管的触控板，回到 Android 操作。'],
+  ['scroll', en ? 'Scroll and zoom' : '滚动与缩放', '↕', en ? 'Scroll with two fingers. Pinch to send app zoom shortcuts or set it to zoom only the local view.' : '双指滑动可滚动页面。捏合默认向 Mac 发送应用缩放快捷键，也可改成只缩放本地画面。'],
+  ['release', en ? 'Release pointer' : '释放指针', 'Esc', en ? 'Tap Esc on the physical keyboard to release a captured pointer. Hold Esc to pause system shortcut capture.' : '单按实体键盘的 Esc 释放已锁定的指针。长按 Esc 可暂停接管系统快捷键。'],
 ];
 
 export function Android({ onPreview }) {
@@ -28,7 +28,7 @@ export function Android({ onPreview }) {
     <div className="mobile-copy">
       <div className="eyebrow">Android 11+ · {en ? 'Tablets and phones' : '平板与手机'}</div>
       <h2 id="android-title">{en ? 'Attach a keyboard.' : '接上键盘盖，'}<br/><em>{en ? 'Swipe between desktops.' : '轻扫切桌面。'}</em></h2>
-      <p>{en ? 'Using a Xiaomi Pad keyboard cover? Try the trackpad test in Keyboard and Pointer, then check that automatic capture is on for remote sessions.' : '用小米平板键盘盖时，先在「键盘与指针」里自测触控板，确认「会话中自动接管触控板」已开启。'}</p>
+      <p>{en ? 'Using a Xiaomi Pad keyboard cover? Try Input → Trackpad test, then check that “Auto-capture during sessions” is on.' : '用小米平板键盘盖时，先在「键盘与指针」里自测触控板，确认「会话中自动接管触控板」已开启。'}</p>
       <div hidden={!interactive} className="gesture-choices" role="group" aria-label={en ? 'Preview trackpad controls' : '预览触控板操作'}>
         {bindings.map(([id, label, symbol], i) =>
           <button type="button" key={id} aria-pressed={i === selected} onClick={() => setSelected(i)}>
@@ -59,13 +59,13 @@ export function Android({ onPreview }) {
     <div className="mobile-details">
       <div>
         <h3>{en ? 'External keyboards and mice' : '外接键盘和鼠标'}</h3>
-        <p>{en ? 'Win sends Command and Alt sends Option. You can map Ctrl to Command, swap Alt and Win, or adjust pointer speed and scrolling.' : 'Win 默认对应 ⌘，Alt 对应 ⌥。可以让 Ctrl 发送 ⌘，交换 Alt 和 Win，或调整指针速度和滚动方向。'}</p>
+        <p>{en ? 'Win sends Command and Alt sends Option. Map Ctrl to Command, swap Alt and Win, or change the scrolling direction and relative pointer speed.' : 'Win 默认对应 ⌘，Alt 对应 ⌥。可以让 Ctrl 发送 ⌘，交换 Alt 和 Win，或调整相对移动时的指针速度和滚动方向。'}</p>
       </div>
       <div>
         <h3>{en ? 'A layout that fits your phone' : '手机上也好操作'}</h3>
-        <p>{en ? 'The translucent sidebar becomes a bottom bar on phones. Tap directly or use the screen as a trackpad. A physical keyboard keeps the on-screen keyboard tucked away.' : '透明玻璃侧栏在手机上移到底部。可以直接触控，也能把屏幕当触控板用。接入实体键盘后，软键盘不会自动弹出。'}</p>
+        <p>{en ? 'Hold your phone upright for a translucent navigation bar at the bottom. Tap directly or use the screen as a trackpad. A physical keyboard keeps the on-screen keyboard tucked away.' : '手机竖屏时，透明玻璃导航栏在屏幕底部。可以直接触控，也能把屏幕当触控板用。接入实体键盘后，软键盘不会自动弹出。'}</p>
       </div>
     </div>
-    <small className="requirements">{en ? 'The diagram shows the default controls. Available gestures depend on the keyboard cover and which inputs Android passes to the app.' : '图示为默认操作。键盘盖型号和系统手势拦截会影响可用动作，请以本机自测为准。'}</small>
+    <small className="requirements">{en ? 'Default gestures shown. Three-finger swipes require Android to report three separate touch points.' : '图示为默认操作。三指滑动需要 Android 将三个独立触点传给互，可在触控板自测里查看。'}</small>
   </section>;
 }

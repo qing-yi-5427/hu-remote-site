@@ -150,7 +150,7 @@ export function Features() {
 
 const steps = [
   [(en ? "Enable Screen Sharing on the Mac" : '在 Mac 开启屏幕共享'), (en ? "Open System Settings → General → Sharing. Turn on Screen Sharing and allow access for the Mac account you plan to use." : '打开「系统设置 → 通用 → 共享」，启用「屏幕共享」，允许要登录的 Mac 账户访问。')],
-  [(en ? "Find your Mac" : '找到你的 Mac'), (en ? "Use the same local network. On Windows, run hu-remote.exe and search for your Mac. On Android, open My Mac and select a device or tap Add Mac." : '连接同一局域网。Windows 双击 hu-remote.exe，点「查找设备」。Android 在「我的 Mac」里选择设备，或点「添加 Mac」输入地址。')],
+  [(en ? "Find your Mac" : '找到你的 Mac'), (en ? "Use the same local network. On Windows, run hu-remote.exe and search for your Mac. On Android, open My Macs and select a device or tap Add Mac." : '连接同一局域网。Windows 双击 hu-remote.exe，点「查找设备」。Android 在「我的 Mac」里选择设备，或点「添加 Mac」输入地址。')],
   [(en ? "Choose a display and sign in" : '选择屏幕，登录 Mac'), (en ? "Pick a virtual display or the original screen. Enter your Mac credentials and click Connect. Save the connection to use it again." : '选择虚拟屏或 Mac 原屏，输入 Mac 账户和密码，点「连接」。保存后，下次从设备列表直接打开。')],
 ];
 
@@ -194,7 +194,7 @@ const questions = [
   [en ? 'Can I use a phone without a keyboard?' : 'Android 手机没有外接键盘也能用吗？',
     <>{en ? 'Yes. Choose direct touch or use the screen like a trackpad. You can bring up the on-screen keyboard for text. ' : '可以。可选直接触控或触控板模式，输入文字时用软键盘。'}<a href="./guides/android-to-mac/">{en ? 'Connect from Android ↗' : '查看手机和平板连接指南 ↗'}</a></>],
   [en ? 'Why isn’t a swipe reaching the Mac?' : '小米平板键盘盖的手势没传到 Mac 怎么办？',
-    <>{en ? 'Run the trackpad test under Keyboard and Pointer, then check that session capture is on. Some system gestures stay with Android. Press Esc to release the trackpad. ' : '在「键盘与指针」里运行触控板自测，确认「会话中自动接管触控板」已开启。部分手势可能由 Android 系统保留。按 Esc 可以释放触控板。'}<a href="./guides/tablet-trackpad/">{en ? 'Trackpad controls ↗' : '查看手势说明 ↗'}</a></>],
+    <>{en ? 'In Input → Trackpad test, check Max contacts. The test requests capture separately. If the session doesn’t capture the pointer, try More → Lock mouse. ' : '在「键盘与指针 → 触控板自测」查看「最多触点」。自测会单独请求接管。如果会话中没有自动锁定指针，可试试「更多 → 锁定鼠标」。'}<a href="./guides/tablet-trackpad/">{en ? 'Trackpad controls ↗' : '查看手势说明 ↗'}</a></>],
   [(en ? "What should I install on my Mac?" : 'Mac 上需要安装什么？'), (en ? "Nothing extra. Enable the built-in Screen Sharing service. If Remote Management is already on, check that your account has permission to control the Mac." : '无需另装软件。打开系统自带的「屏幕共享」即可。如果 Mac 已启用「远程管理」，请确认你的账户有控制权限。')],
   [(en ? "Which display should I choose?" : '应该选虚拟屏还是 Mac 原屏？'), (en ? "Use the original screen to keep your existing desktop or to connect to an Intel Mac. A virtual display can follow the Windows window on Apple silicon with macOS 14 or later. Choose Custom video size to set the initial viewing area. You can then drag any edge to resize the window while keeping the Mac resolution unchanged." : '想接着操作 Mac 显示器上的现有窗口，或者使用 Intel Mac，选「使用 Mac 原屏」。想让工作区跟随 Windows 窗口调整，选「随窗口创建虚拟屏」，需要运行 macOS 14 或更高版本的 Apple 芯片 Mac。也可以选「自定义画面尺寸」指定初始画面区，之后拖动窗口边缘只缩放画面，Mac 分辨率保持不变。')],
   [(en ? "Why can’t I find my Mac?" : '局域网里找不到 Mac 怎么办？'), (en ? "Check that both devices share a local network, that the Mac is awake and that your account has access. Enter its local IP address or hostname manually if needed. Verify the address on a trusted network before signing in." : '确认两台设备在同一局域网、Mac 处于唤醒状态，且已允许你的账户共享屏幕。也可以在连接首页手动输入 Mac 的局域网 IP 地址或主机名。首次连接时请在可信网络核实设备地址。')],

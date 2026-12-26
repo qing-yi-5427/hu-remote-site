@@ -42,7 +42,7 @@ const slides = [
 export const connection = slides.find(slide => slide.image === 'connect');
 const phone = {
   ...capture('phone-home', root), name: en ? 'Android phone' : 'Android 手机',
-  alt: en ? 'The Android phone layout with bottom navigation and an Add Mac button' : 'Android 手机版的添加 Mac 按钮与底部导航',
+  alt: en ? 'Portrait phone layout with bottom navigation and an Add Mac button' : 'Android 手机竖屏布局的添加 Mac 按钮与底部导航',
 };
 
 export function Preview({ item, onClose }) {
