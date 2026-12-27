@@ -59,7 +59,7 @@ export function Android({ onPreview }) {
     <div className="mobile-details">
       <div>
         <h3>{en ? 'External keyboards and mice' : '外接键盘和鼠标'}</h3>
-        <p>{en ? 'Win sends Command and Alt sends Option. Map Ctrl to Command, swap Alt and Win, or change the scrolling direction and relative pointer speed.' : 'Win 默认对应 ⌘，Alt 对应 ⌥。可以让 Ctrl 发送 ⌘，交换 Alt 和 Win，或调整相对移动时的指针速度和滚动方向。'}</p>
+        <p>{en ? 'Android defaults to Ctrl → Control, Win → Command and Alt → Option. Choose one of six layouts under Modifier key mapping in Input or Session tools. Shortcuts follow your layout. You can also adjust scrolling and pointer speed.' : 'Android 默认映射为 Ctrl → ⌃、Win → ⌘、Alt → ⌥。在「键盘与指针」或「会话工具」里打开「修饰键映射」，可选六种布局，快捷键随之切换。鼠标可调整滚动方向和相对移动速度。'}</p>
       </div>
       <div>
         <h3>{en ? 'A layout that fits your phone' : '手机上也好操作'}</h3>

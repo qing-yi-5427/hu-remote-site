@@ -70,7 +70,7 @@ async function home(page) {
   assert.equal(await page.locator('.quick-download').getAttribute('href'), '#download');
   assert.equal(await page.locator('.download-links a').first().getAttribute('href'), checksums);
   assert.equal(await page.locator('.release').getAttribute('href'), product + '/releases/latest');
-  assert.match(await page.locator('.release').innerText(), /新增 Android 版/);
+  assert.match(await page.locator('.release').innerText(), /六种修饰键布局/);
   assert.equal(await page.getByRole('link', { name: '在 GitHub 查看源码' }).getAttribute('href'), product);
   const downloads = page.locator('a[href$="/hu-remote.exe"]');
   assert.deepEqual(await downloads.evaluateAll(links => links.map(a => a.href)), [exe, exe]);

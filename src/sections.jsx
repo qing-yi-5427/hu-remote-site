@@ -94,8 +94,8 @@ function ShortcutDemo() {
       <div className="chord"><kbd>⌘</kbd><kbd>{key}</kbd></div>
     </div>
     <div className="pane-info">
-      <h3>{en ? "Ctrl here, ⌘ there" : "按 Ctrl，Mac 收到 ⌘"}</h3>
-      <p>{en ? "Keep your shortcuts for copying, pasting and saving. Use the clipboard tool to move text and images between computers." : "复制、粘贴和保存都用熟悉的快捷键。会话工具里的剪贴板还能在两边传递文字和图片。"}</p>
+      <h3>{en ? "Ctrl sends ⌘ by default" : "默认按 Ctrl 发送 ⌘"}</h3>
+      <p>{en ? "On Windows, Win sends Control and Alt sends Option by default. Choose one of six layouts in Advanced settings → Input and clipboard → Modifier key mapping. Shortcuts follow your layout." : "Windows 默认用 Win 发送 ⌃，Alt 发送 ⌥。打开「高级设置 → 键鼠与剪贴板 → 修饰键映射」，可选六种布局，快捷键随之切换。"}</p>
       <div className="choices" role="group" aria-label={en ? "Try a keyboard shortcut" : "试试常用快捷键"}>
         {shortcuts.map(([letter, label]) => <button type="button" key={letter} onClick={() => setKey(letter)}
           aria-pressed={key === letter}>{label}</button>)}
