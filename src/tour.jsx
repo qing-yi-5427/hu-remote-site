@@ -139,7 +139,7 @@ export function Hero({ onPreview }) {
   return <section className="hero" aria-labelledby="hero-title">
     <Aurora/>
     <div className="intro">
-      <a className="release" href={release}><i/>v{version}<span/>{en ? "Six modifier layouts" : "六种修饰键布局"}<Icon name="arrow" size={14}/></a>
+      <a className="release" href={release}><i/>v{version}<span/>{en ? "Android icon and Meta key" : "Android 图标与四叶键"}<Icon name="arrow" size={14}/></a>
       <h1 id="hero-title">{en ? 'Control your Mac ' : '用 Windows 或 Android'}<span className="line">{en ? 'from Windows or Android' : '远程控制 Mac'}</span></h1>
       <p>{en ? 'Work on a 4K virtual display at your PC. ' : '在电脑上用 4K 虚拟屏，'}<span>{en ? 'Switch desktops with a swipe on your tablet or check in from your phone.' : '用平板触控板切换桌面，手机也能随时接手。'}</span></p>
       <div className="actions">

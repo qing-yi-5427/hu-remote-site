@@ -59,7 +59,7 @@ export function Android({ onPreview }) {
     <div className="mobile-details">
       <div>
         <h3>{en ? 'External keyboards and mice' : '外接键盘和鼠标'}</h3>
-        <p>{en ? 'Android defaults to Ctrl → Control, Win → Command and Alt → Option. Choose one of six layouts under Modifier key mapping in Input or Session tools. Shortcuts follow your layout. You can also adjust scrolling and pointer speed.' : 'Android 默认映射为 Ctrl → ⌃、Win → ⌘、Alt → ⌥。在「键盘与指针」或「会话工具」里打开「修饰键映射」，可选六种布局，快捷键随之切换。鼠标可调整滚动方向和相对移动速度。'}</p>
+        <p>{en ? 'On Xiaomi tablet keyboards, the four rings between Fn and Alt mark the Meta key. Android defaults to Ctrl → Control, Meta → Command and Alt → Option. Choose from six layouts in Input or Session tools. You can also adjust scrolling and pointer speed.' : '小米键盘盖上，Fn 与 Alt 之间印着四个圆环的是四叶键（Meta）。Android 默认映射为 Ctrl → ⌃、四叶键 → ⌘、Alt → ⌥。在「键盘与指针」或「会话工具」里可以切换六种修饰键布局，也能调整鼠标滚动方向和移动速度。'}</p>
       </div>
       <div>
         <h3>{en ? 'A layout that fits your phone' : '手机上也好操作'}</h3>

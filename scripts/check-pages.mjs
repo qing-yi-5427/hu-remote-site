@@ -63,13 +63,19 @@ try {
       assert.equal(schema.screenshot.length,4);
       assert.ok(html.includes('href="'+latest+'"'));
       assert.equal(await page.locator('.release').getAttribute('href'), latest);
-      assert.match(await page.locator('.release').innerText(), en ? /Six modifier layouts/ : /六种修饰键布局/);
+      assert.match(await page.locator('.release').innerText(), en ? /Android icon and Meta key/ : /Android 图标与四叶键/);
       assert.match(await page.locator('.shortcut').innerText(), en
         ? /Advanced settings → Input and clipboard → Modifier key mapping/
         : /高级设置 → 键鼠与剪贴板 → 修饰键映射/);
       assert.match(await page.locator('.mobile-details').innerText(), en
-        ? /Ctrl → Control, Win → Command and Alt → Option/
-        : /Ctrl → ⌃、Win → ⌘、Alt → ⌥/);
+        ? /Ctrl → Control, Meta → Command and Alt → Option/
+        : /Ctrl → ⌃、四叶键 → ⌘、Alt → ⌥/);
+    }
+    if (path === 'guides/tablet-trackpad/') {
+      const guide = await page.locator('article').innerText();
+      assert.match(guide, en ? /four rings between Fn and Alt/ : /四叶键（Meta）/);
+      assert.match(guide, en ? /Meta\+C/ : /四叶键\+C/);
+      assert.doesNotMatch(guide, /Win\+C/);
     }
     const langLink = await page.locator('a.language').evaluate(a=>a.href);
     assert.equal(langLink,new URL(pageURL(!en,path).slice(site.length),base).href);
