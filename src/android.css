@@ -65,13 +65,21 @@ html:lang(en) .mobile-copy h2 { font-size: clamp(29px, 3.1vw, 47px) }
 }
 .pad-fingers { display: flex; gap: 1.3cqw }
 .pad-fingers b { border-radius: 50%; width: 2.7cqw; aspect-ratio: 1; background: #dbefff; box-shadow: 0 0 1.8cqw #7bceff }
-[data-mode="release"] .pad-fingers { visibility: hidden }
+[data-mode="pinch"] .pad-fingers b:first-child { --spread: -5cqw }
+[data-mode="pinch"] .pad-fingers b:last-child { --spread: 5cqw }
+[data-mode="pinch"] .pad-fingers b { transform: translateX(calc(.42 * var(--spread))) }
 [data-mode="release"] .cover-keys div:first-child i:first-child { color: white; box-shadow: 0 0 1.7cqw #599dff; background: #547eda }
 @media (prefers-reduced-motion: no-preference) {
-  .pad-fingers { animation: finger-shift 2.1s ease-in-out 2 both }
+  [data-mode="pinch"] .pad-fingers b { animation: finger-spread 2.25s ease-in-out 2 }
+  .keyboard-cover:not([data-mode="pinch"]) .pad-fingers { animation: finger-shift 2.1s ease-in-out 2 both }
+  [data-mode="drag"] .pad-fingers { --dx: 5.6cqw; --dy: -3.3cqw }
   [data-mode="spaces"] .pad-fingers { --dx: 7cqw }
   [data-mode="mission"] .pad-fingers { --dy: -4.1cqw }
   [data-mode="scroll"] .pad-fingers { --dy: 4.1cqw }
+}
+@keyframes finger-spread {
+  16%, 81% { transform: translateX(0) }
+  45%, 55% { transform: translateX(var(--spread)) }
 }
 @keyframes finger-shift {
   0%,100% { transform: translate(0,0) }

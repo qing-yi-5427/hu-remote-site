@@ -103,7 +103,7 @@ async function staticPage(browser, engine) {
   await home(page);
   assert.equal(await page.locator('.tour-controls').isVisible(), false);
   assert.equal(await page.locator('.gesture-choices').isVisible(), false);
-  assert.match(await page.locator('.gesture-hint').innerText(), /切换[\s\S]*调度中心[\s\S]*双指[\s\S]*Esc/);
+  assert.match(await page.locator('.gesture-hint').innerText(), /双指[\s\S]*缩放[\s\S]*切换[\s\S]*调度中心[\s\S]*三指拖移[\s\S]*Esc/);
   assert.equal(await page.locator('.static-slides details').count(), 4);
   await page.locator('.static-slides summary').first().click();
   await page.locator('.static-slides a').first().waitFor();
@@ -166,13 +166,25 @@ async function desktop(browser, engine) {
     await dialog.waitFor({state:'hidden'});
     assert.ok(await opener.evaluate(el=>el===document.activeElement));
   }
-  for (const [mode, check] of [['mission', /调度中心/], ['scroll', /双指/], ['release', /Esc/], ['spaces', /切换/]]) {
-    const i = ['spaces','mission','scroll','release'].indexOf(mode);
+  const gestures = [
+    ['pinch', /网页或 PDF.*连续缩放/, 2], ['scroll', /双指.*右键/, 2],
+    ['spaces', /切换/, 3], ['mission', /调度中心/, 3],
+    ['drag', /三指拖移.*四指/, 3], ['release', /Esc/, 0],
+  ];
+  assert.equal(await page.locator('.gesture-choices button').count(), gestures.length);
+  for (const [i, [mode, check, count]] of gestures.entries()) {
     const trigger = page.locator('.gesture-choices button').nth(i);
     await trigger.click();
     assert.equal(await trigger.getAttribute('aria-pressed'),'true');
     assert.equal(await page.locator('.keyboard-cover').getAttribute('data-mode'),mode);
     assert.match(await page.locator('.gesture-hint').innerText(),check);
+    assert.equal(await page.locator('.gesture-choices [aria-pressed=true]').count(), 1);
+    assert.equal(await page.locator('.pad-fingers b').count(), count);
+    if (mode === 'pinch') {
+      const spread = await page.locator('.pad-fingers b').evaluateAll(els =>
+        els.map(el => parseFloat(getComputedStyle(el).getPropertyValue('--spread'))));
+      assert.ok(spread[0] < 0 && spread[1] > 0);
+    }
   }
   await page.locator('.tablet-demo .image-link').click();
   await page.getByRole('dialog',{name:'键盘与指针'}).waitFor();

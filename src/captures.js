@@ -1,11 +1,11 @@
-// Folders group captures by release. Android uses pre-release test screens.
+// Folders group captures by the release used for each screen.
 const captures = {
   screen: ['0.2.24', 'webp', 1680, 1080],
   original: ['0.2.24', 'webp', 1500, 975],
   virtual: ['0.2.24', 'webp', 1680, 1080],
   connect: ['0.2.24', 'webp', 1433, 915],
   'tablet-home': ['0.3.0', 'png', 2160, 1440],
-  'tablet-input': ['0.3.0', 'png', 2160, 1440],
+  'tablet-input': ['0.3.3', 'png', 2160, 1440],
   'phone-home': ['0.3.0', 'png', 1080, 2400],
 };
 

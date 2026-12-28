@@ -46,6 +46,18 @@ try {
     assert.equal(await page.locator('link[hreflang="en"]').getAttribute('href'),pageURL(true,path));
     assert.equal(await page.locator('link[hreflang="zh-Hans"]').getAttribute('href'),pageURL(false,path));
     assert.equal(await page.locator('link[hreflang="x-default"]').getAttribute('href'),pageURL(false,path));
+    if (path === 'guides/tablet-trackpad/') {
+      const body = await page.locator('article').innerText();
+      assert.match(body, en ? /native gestures.*Screen Sharing/ : /屏幕共享发送原生捏合手势/);
+      assert.match(body, en ? /red button disconnects/ : /红色退出按钮会直接断开/);
+      assert.match(body, en ? /More → Two-finger pinch/ : /更多 → 双指捏合/);
+      assert.doesNotMatch(body, /Pinching normally sends zoom shortcuts|捏合默认向 Mac 应用发送缩放快捷键/);
+    }
+    if (!path) {
+      assert.equal(await page.locator('#android .gesture-choices button').count(), 6);
+      assert.equal(await page.locator('.keyboard-cover').getAttribute('data-mode'), 'pinch');
+      assert.match(await page.locator('.gesture-hint').innerText(), en ? /zoom smoothly/ : /连续缩放/);
+    }
     const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
     assert.equal(schema.url,expected);
     const links = await page.locator('a').evaluateAll(aa=>aa.map(a=>a.href));

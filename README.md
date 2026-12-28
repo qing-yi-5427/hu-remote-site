@@ -2,6 +2,8 @@
 
 [产品网站](https://huremote.qyvega.top/) · [使用指南](https://huremote.qyvega.top/guides/) · [English](https://huremote.qyvega.top/en/) · [程序源码与下载](https://github.com/qing-yi-5427/hu-remote)
 
+首页的[触控板演示](https://huremote.qyvega.top/#android)展示双指缩放、滚动、切换桌面、调度中心、三指拖移和释放指针。[键盘盖指南](https://huremote.qyvega.top/guides/tablet-trackpad/)说明原生捏合、应用兼容性和远程工具栏的用法。
+
 ## 本地预览和测试
 
 在站点目录使用 Node.js 24。
