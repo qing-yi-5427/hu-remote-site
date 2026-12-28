@@ -1,8 +1,8 @@
 <!doctype html><html lang="en">
     <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#06070c">
-    <title>Switch Mac desktops with a Xiaomi Pad keyboard cover · Hu Remote</title>
-    <meta name="description" content="Start with the local trackpad test to see how many fingers your tablet reports. Available gestures depend on your keyboard cover, Android version and the events the system passes to Hu Remote.">
+    <title>Trackpad gestures on a Xiaomi Pad · Hu Remote</title>
+    <meta name="description" content="Use a keyboard cover or a multi-touch trackpad to pinch to zoom in Mac apps and swipe between desktops. The Mac only needs its built-in Screen Sharing service.">
     <link rel="canonical" href="https://huremote.qyvega.top/en/guides/tablet-trackpad/">
     <link rel="alternate" hreflang="zh-Hans" href="https://huremote.qyvega.top/guides/tablet-trackpad/">
     <link rel="alternate" hreflang="en" href="https://huremote.qyvega.top/en/guides/tablet-trackpad/">
@@ -11,13 +11,13 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Hu Remote">
     <meta property="og:locale" content="en_US">
-    <meta property="og:title" content="Switch Mac desktops with a Xiaomi Pad keyboard cover · Hu Remote">
-    <meta property="og:description" content="Start with the local trackpad test to see how many fingers your tablet reports. Available gestures depend on your keyboard cover, Android version and the events the system passes to Hu Remote.">
+    <meta property="og:title" content="Trackpad gestures on a Xiaomi Pad · Hu Remote">
+    <meta property="og:description" content="Use a keyboard cover or a multi-touch trackpad to pinch to zoom in Mac apps and swipe between desktops. The Mac only needs its built-in Screen Sharing service.">
     <meta property="og:url" content="https://huremote.qyvega.top/en/guides/tablet-trackpad/">
-    <meta property="og:image" content="https://huremote.qyvega.top/screenshots/0.3.0/tablet-input.png">
+    <meta property="og:image" content="https://huremote.qyvega.top/screenshots/0.3.3/tablet-input.png">
     <meta property="og:image:alt" content="Trackpad and keyboard settings on an Android tablet">
     <meta name="twitter:card" content="summary_large_image">
-    <script type="application/ld+json">{"@context":"https://schema.org","name":"Switch Mac desktops with a Xiaomi Pad keyboard cover · Hu Remote","url":"https://huremote.qyvega.top/en/guides/tablet-trackpad/","description":"Start with the local trackpad test to see how many fingers your tablet reports. Available gestures depend on your keyboard cover, Android version and the events the system passes to Hu Remote.","inLanguage":"en","image":"https://huremote.qyvega.top/screenshots/0.3.0/tablet-input.png","@type":"TechArticle","isPartOf":{"@type":"WebSite","name":"Hu Remote","url":"https://huremote.qyvega.top/en/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","name":"Trackpad gestures on a Xiaomi Pad · Hu Remote","url":"https://huremote.qyvega.top/en/guides/tablet-trackpad/","description":"Use a keyboard cover or a multi-touch trackpad to pinch to zoom in Mac apps and swipe between desktops. The Mac only needs its built-in Screen Sharing service.","inLanguage":"en","image":"https://huremote.qyvega.top/screenshots/0.3.3/tablet-input.png","@type":"TechArticle","isPartOf":{"@type":"WebSite","name":"Hu Remote","url":"https://huremote.qyvega.top/en/"}}</script>
     <link rel="icon" href="../../../hu-blue.ico">
     <link rel="stylesheet" href="../../../reading.css"></head>
     <body>
@@ -27,23 +27,24 @@
     <main>
     <nav aria-label="Breadcrumb"><a href="../../">Hu Remote</a> / <a href="../">Guides</a></nav>
     <article>
-      <h1>Switch Mac desktops with a Xiaomi Pad keyboard cover</h1><p class="intro">Start with the local trackpad test to see how many fingers your tablet reports. Available gestures depend on your keyboard cover, Android version and the events the system passes to Hu Remote.</p>
+      <h1>Trackpad gestures on a Xiaomi Pad</h1><p class="intro">Use a keyboard cover or a multi-touch trackpad to pinch to zoom in Mac apps and swipe between desktops. The Mac only needs its built-in Screen Sharing service.</p>
       <figure>
-        <a href="../../../screenshots/0.3.0/tablet-input.png"><img width="2160" height="1440" src="../../../screenshots/0.3.0/tablet-input.png" alt="Trackpad and keyboard settings on an Android tablet"></a>
+        <a href="../../../screenshots/0.3.3/tablet-input.png"><img width="2160" height="1440" src="../../../screenshots/0.3.3/tablet-input.png" alt="Trackpad and keyboard settings on an Android tablet"></a>
         <figcaption>Android tablet, Chinese UI from a pre-release build · Select to enlarge</figcaption>
       </figure>
       <section><h2><span aria-hidden="true">01</span>Test touch points on the tablet</h2><p>Attach the keyboard cover and open Input → Trackpad test. The test requests capture independently of the session setting. You can use it without connecting to a Mac.</p><p>Swipe in the test area with two, three and then four fingers. Check Max contacts. Three- and four-finger gestures require Android to report that many separate touch points to Hu Remote.</p></section>
 <section><h2><span aria-hidden="true">02</span>Capture the trackpad in a session</h2><p>Back in Input, check that Auto-capture during sessions is on. Turn it on manually on Android 11–16, where it is off by default. Android 17 and later enable it by default.</p><p>Hu Remote requests capture automatically only when Android detects a physical trackpad and the control session is in focus. If the test says “No separate trackpad detected”, try More → Lock mouse in the session. A manual lock still depends on the touch points Android reports.</p></section>
 <section><h2><span aria-hidden="true">03</span>Move between desktops and windows</h2><p>By default, a three-finger swipe left or right changes Mac desktops. Swipe up for Mission Control or down to see windows in the current app. Make sure the Mac has more than one desktop.</p><p>Enable “Three-finger drag, four-finger desktop switch” to drag with three fingers. All four swipe directions now take four fingers, including Mission Control and app windows. Keep the default if your Xiaomi Pad reports at most three contacts.</p></section>
-<section><h2><span aria-hidden="true">04</span>Scroll and zoom with two fingers</h2><p>Slide two fingers to scroll or tap with two fingers to right-click. Pinching normally sends zoom shortcuts to the active Mac app, so the result depends on that app. To magnify the tablet view instead, choose “Pinch to zoom the local view only”.</p></section>
-<section><h2><span aria-hidden="true">05</span>Map the keys on your keyboard</h2><p>On a Xiaomi keyboard cover, look for the four rings between Fn and Alt. This is the Meta key. On Android, Ctrl sends Control (⌃), Meta sends Command (⌘) and Alt sends Option (⌥) by default. Choose one of six layouts in Input → Modifier key mapping. During a session, open More → Session tools → Modifier key mapping.</p><p>Each key sends a different Mac modifier. Press Meta+C to copy with the default layout, or Ctrl+C if you assign Command to Ctrl. Android may reserve some system shortcuts. Use Shortcut test to check what the app receives.</p></section>
-<section><h2><span aria-hidden="true">06</span>Use the physical Esc key</h2><p>With a captured pointer, tap Esc on the physical keyboard to release only the pointer. If “Send system shortcuts to Mac” is enabled, hold Esc to pause shortcut capture. Choose More → Send system shortcuts to Mac to resume capture. This leaves the pointer unlocked.</p><p>If you’re composing text, Esc may cancel composition first. The on-screen Esc key sends a keystroke and cannot release the pointer. In Trackpad test, Esc only releases capture in the test window.</p></section>
+<section><h2><span aria-hidden="true">04</span>Pinch to zoom in Mac apps</h2><p>Point at a web page or PDF. Spread two fingers to zoom in, then pinch to zoom out. The default Mac app mode sends native gestures through Screen Sharing. Compatible apps zoom smoothly within their own limits. Slide two fingers together to scroll or tap with two fingers to right-click.</p><p>If the connection lacks native gesture support, Hu Remote falls back to ⌘+ and ⌘−. If a particular app ignores the gesture, select Shortcuts under Input → Two-finger pinch. Local view magnifies only the tablet display. Off keeps two-finger scrolling. These choices do not affect touchscreen gestures.</p></section>
+<section><h2><span aria-hidden="true">05</span>Show the toolbar or disconnect</h2><p>Pull down the small handle at the top, tap it or use Android Back once. Choose More → Two-finger pinch on the toolbar to change zoom modes without reconnecting.</p><p>Tap the up arrow or wait about four seconds to tuck the toolbar away. While it is open, using Back again or tapping the red button disconnects immediately. Back closes an open dialog or on-screen keyboard first.</p></section>
+<section><h2><span aria-hidden="true">06</span>Map the keys on your keyboard</h2><p>On a Xiaomi keyboard cover, look for the four rings between Fn and Alt. This is the Meta key. On Android, Ctrl sends Control (⌃), Meta sends Command (⌘) and Alt sends Option (⌥) by default. Choose one of six layouts in Input → Modifier key mapping. During a session, open More → Modifier key mapping on the toolbar.</p><p>Each key sends a different Mac modifier. Press Meta+C to copy with the default layout, or Ctrl+C if you assign Command to Ctrl. Android may reserve some system shortcuts. Use Shortcut test to check what the app receives.</p></section>
+<section><h2><span aria-hidden="true">07</span>Use the physical Esc key</h2><p>With a captured pointer, tap Esc on the physical keyboard to release only the pointer. If “Send system shortcuts to Mac” is enabled, hold Esc to pause shortcut capture. Choose More → Send system shortcuts to Mac to resume capture. This leaves the pointer unlocked.</p><p>If you’re composing text, Esc may cancel composition first. The on-screen Esc key sends a keystroke and cannot release the pointer. In Trackpad test, Esc only releases capture in the test window.</p></section>
       <aside><a href="../../#android">Explore the app ↗</a>
       <a href="https://github.com/qing-yi-5427/hu-remote#readme">Project README ↗</a></aside>
     </article>
-    <aside class="downloads" aria-label="Download"><strong>Hu Remote v0.3.2</strong>
-      <a href="https://github.com/qing-yi-5427/hu-remote/releases/download/v0.3.2/hu-remote.exe">Windows x64 ↓</a><a href="https://github.com/qing-yi-5427/hu-remote/releases/download/v0.3.2/hu-android-0.3.2.apk">Android 11+ ↓</a>
-      <a href="https://github.com/qing-yi-5427/hu-remote/releases/download/v0.3.2/SHA256SUMS.txt">SHA-256 ↗</a>
+    <aside class="downloads" aria-label="Download"><strong>Hu Remote v0.3.3</strong>
+      <a href="https://github.com/qing-yi-5427/hu-remote/releases/download/v0.3.3/hu-remote.exe">Windows x64 ↓</a><a href="https://github.com/qing-yi-5427/hu-remote/releases/download/v0.3.3/hu-android-0.3.3.apk">Android 11+ ↓</a>
+      <a href="https://github.com/qing-yi-5427/hu-remote/releases/download/v0.3.3/SHA256SUMS.txt">SHA-256 ↗</a>
     </aside>
     <h2>More guides</h2>
     <ul><li><a href="../android-to-mac/"><strong>Connect to a Mac from Android</strong><span aria-hidden="true">↗</span></a></li>

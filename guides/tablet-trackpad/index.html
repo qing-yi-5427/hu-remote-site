@@ -1,8 +1,8 @@
 <!doctype html><html lang="zh-CN">
     <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#06070c">
-    <title>用小米平板键盘盖切换 Mac 桌面 · Hu Remote</title>
-    <meta name="description" content="在 Android 平板上，先用本机自测确认触控板能识别几根手指。手势是否可用取决于键盘盖、系统版本，以及系统会把哪些动作交给互。">
+    <title>小米平板触控板手势指南 · Hu Remote</title>
+    <meta name="description" content="接上键盘盖，用双指捏合缩放 Mac 上的网页和 PDF，用三指滑动切换桌面。Mac 只需打开系统自带的屏幕共享。以下设置也适用于能报告多点触控的外接触控板。">
     <link rel="canonical" href="https://huremote.qyvega.top/guides/tablet-trackpad/">
     <link rel="alternate" hreflang="zh-Hans" href="https://huremote.qyvega.top/guides/tablet-trackpad/">
     <link rel="alternate" hreflang="en" href="https://huremote.qyvega.top/en/guides/tablet-trackpad/">
@@ -11,13 +11,13 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Hu Remote">
     <meta property="og:locale" content="zh_CN">
-    <meta property="og:title" content="用小米平板键盘盖切换 Mac 桌面 · Hu Remote">
-    <meta property="og:description" content="在 Android 平板上，先用本机自测确认触控板能识别几根手指。手势是否可用取决于键盘盖、系统版本，以及系统会把哪些动作交给互。">
+    <meta property="og:title" content="小米平板触控板手势指南 · Hu Remote">
+    <meta property="og:description" content="接上键盘盖，用双指捏合缩放 Mac 上的网页和 PDF，用三指滑动切换桌面。Mac 只需打开系统自带的屏幕共享。以下设置也适用于能报告多点触控的外接触控板。">
     <meta property="og:url" content="https://huremote.qyvega.top/guides/tablet-trackpad/">
-    <meta property="og:image" content="https://huremote.qyvega.top/screenshots/0.3.0/tablet-input.png">
+    <meta property="og:image" content="https://huremote.qyvega.top/screenshots/0.3.3/tablet-input.png">
     <meta property="og:image:alt" content="平板键盘盖、触控板与外接键盘设置">
     <meta name="twitter:card" content="summary_large_image">
-    <script type="application/ld+json">{"@context":"https://schema.org","name":"用小米平板键盘盖切换 Mac 桌面 · Hu Remote","url":"https://huremote.qyvega.top/guides/tablet-trackpad/","description":"在 Android 平板上，先用本机自测确认触控板能识别几根手指。手势是否可用取决于键盘盖、系统版本，以及系统会把哪些动作交给互。","inLanguage":"zh-Hans","image":"https://huremote.qyvega.top/screenshots/0.3.0/tablet-input.png","@type":"TechArticle","isPartOf":{"@type":"WebSite","name":"Hu Remote","url":"https://huremote.qyvega.top/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","name":"小米平板触控板手势指南 · Hu Remote","url":"https://huremote.qyvega.top/guides/tablet-trackpad/","description":"接上键盘盖，用双指捏合缩放 Mac 上的网页和 PDF，用三指滑动切换桌面。Mac 只需打开系统自带的屏幕共享。以下设置也适用于能报告多点触控的外接触控板。","inLanguage":"zh-Hans","image":"https://huremote.qyvega.top/screenshots/0.3.3/tablet-input.png","@type":"TechArticle","isPartOf":{"@type":"WebSite","name":"Hu Remote","url":"https://huremote.qyvega.top/"}}</script>
     <link rel="icon" href="../../hu-blue.ico">
     <link rel="stylesheet" href="../../reading.css"></head>
     <body>
@@ -27,23 +27,24 @@
     <main>
     <nav aria-label="页面位置"><a href="../../">Hu Remote</a> / <a href="../">使用指南</a></nav>
     <article>
-      <h1>用小米平板键盘盖切换 Mac 桌面</h1><p class="intro">在 Android 平板上，先用本机自测确认触控板能识别几根手指。手势是否可用取决于键盘盖、系统版本，以及系统会把哪些动作交给互。</p>
+      <h1>小米平板触控板手势指南</h1><p class="intro">接上键盘盖，用双指捏合缩放 Mac 上的网页和 PDF，用三指滑动切换桌面。Mac 只需打开系统自带的屏幕共享。以下设置也适用于能报告多点触控的外接触控板。</p>
       <figure>
-        <a href="../../screenshots/0.3.0/tablet-input.png"><img width="2160" height="1440" src="../../screenshots/0.3.0/tablet-input.png" alt="平板键盘盖、触控板与外接键盘设置"></a>
+        <a href="../../screenshots/0.3.3/tablet-input.png"><img width="2160" height="1440" src="../../screenshots/0.3.3/tablet-input.png" alt="平板键盘盖、触控板与外接键盘设置"></a>
         <figcaption>Android 平板发布前测试界面 · 点击放大</figcaption>
       </figure>
       <section><h2><span aria-hidden="true">01</span>先在平板上测试触点</h2><p>接上键盘盖，打开「键盘与指针 → 触控板自测」。自测会单独请求接管，不需要连接 Mac，也不依赖会话的自动接管开关。</p><p>在测试区依次用两指、三指和四指滑动，查看「最多触点」。三指或四指手势需要 Android 把对应数量的独立触点交给互。</p></section>
 <section><h2><span aria-hidden="true">02</span>在会话中接管触控板</h2><p>返回「键盘与指针」，确认「会话中自动接管触控板」已开启。Android 11–16 默认关闭，需要手动开启。Android 17 及以上默认开启。</p><p>只有 Android 将键盘盖识别为触控板，互才会在前台控制会话中自动请求接管。如果自测显示「未识别到独立触控板」，可以在会话中点「更多 → 锁定鼠标」手动请求接管。锁定后能用几指手势，仍取决于系统传来的触点。</p></section>
 <section><h2><span aria-hidden="true">03</span>用三指切换桌面和窗口</h2><p>默认三指左右滑切换 Mac 桌面，上滑打开调度中心，下滑查看当前应用的窗口。请先确认 Mac 上有多个桌面可切换。</p><p>开启「三指拖移，四指切换桌面」后，三指移动用于拖移。上、下、左、右四个方向的滑动都改用四指，包括打开调度中心和查看应用窗口。如果小米平板自测最多只显示三个触点，建议保留默认设置。</p></section>
-<section><h2><span aria-hidden="true">04</span>用双指滚动和缩放</h2><p>用双指滑动来滚动页面，双指轻点相当于右键。捏合默认向 Mac 应用发送缩放快捷键，效果取决于应用是否支持。只想放大平板上的画面时，打开「捏合仅缩放本地画面」。</p></section>
-<section><h2><span aria-hidden="true">05</span>调整外接键盘</h2><p>小米键盘盖上，Fn 和 Alt 之间带四个圆环的按键是四叶键（Meta）。Android 默认将 Ctrl 映射到 Control（⌃）、四叶键映射到 Command（⌘）、Alt 映射到 Option（⌥）。在「键盘与指针 → 修饰键映射」中选择六种布局之一。连接后也可以打开「更多 → 会话工具 → 修饰键映射」。</p><p>三个键一一对应，快捷键跟随所选布局。默认按四叶键+C 复制，如果把 ⌘ 分配给 Ctrl，就改用 Ctrl+C。部分系统快捷键可能由 Android 保留，可以先在「快捷键自测」中确认。</p></section>
-<section><h2><span aria-hidden="true">06</span>用实体 Esc 分别释放指针和快捷键</h2><p>在控制会话里，指针已锁定时单按实体键盘的 Esc，只释放指针。若开启了「接管系统快捷键」，长按 Esc 可暂停接管。要恢复，点「更多 → 接管系统快捷键」。恢复快捷键不会重新锁定鼠标。</p><p>输入法还在组字时，Esc 可能先取消组字。屏幕工具栏的 Esc 用于发送按键，不能代替实体 Esc 释放指针。触控板自测里的 Esc 只释放自测窗口的指针。</p></section>
+<section><h2><span aria-hidden="true">04</span>在 Mac 应用中连续缩放</h2><p>把指针停在网页或 PDF 上，双指张开放大、合拢缩小。默认的「Mac 应用」模式会通过屏幕共享发送原生捏合手势。支持手势的应用会随指间距离连续缩放，缩放范围由应用决定。双指同向滑动可滚动，轻点可打开右键菜单。</p><p>连接未声明支持原生手势时，互会自动使用 ⌘+ 和 ⌘−。若只有个别应用不响应，可在「键盘与指针 → 双指捏合」选择「快捷键」。选「本地画面」只放大平板上的画面，选「关」仍可双指滚动。此项不影响触摸屏捏合。</p></section>
+<section><h2><span aria-hidden="true">05</span>展开工具栏或断开连接</h2><p>从屏幕上沿的小横条向下拉、轻点横条或触发一次 Android 返回，都会展开工具栏。点「更多 → 双指捏合」即可切换缩放方式，无需重连。</p><p>点向上箭头或等待约 4 秒，工具栏会贴边收起。工具栏展开时，再返回一次或点红色退出按钮会直接断开。若已打开弹窗或软键盘，返回先关闭它。</p></section>
+<section><h2><span aria-hidden="true">06</span>调整外接键盘</h2><p>小米键盘盖上，Fn 和 Alt 之间带四个圆环的按键是四叶键（Meta）。Android 默认将 Ctrl 映射到 Control（⌃）、四叶键映射到 Command（⌘）、Alt 映射到 Option（⌥）。在「键盘与指针 → 修饰键映射」中选择六种布局之一。连接后也可以从工具栏点「更多 → 修饰键映射」。</p><p>三个键一一对应，快捷键跟随所选布局。默认按四叶键+C 复制，如果把 ⌘ 分配给 Ctrl，就改用 Ctrl+C。部分系统快捷键可能由 Android 保留，可以先在「快捷键自测」中确认。</p></section>
+<section><h2><span aria-hidden="true">07</span>用实体 Esc 分别释放指针和快捷键</h2><p>在控制会话里，指针已锁定时单按实体键盘的 Esc，只释放指针。若开启了「接管系统快捷键」，长按 Esc 可暂停接管。要恢复，点「更多 → 接管系统快捷键」。恢复快捷键不会重新锁定鼠标。</p><p>输入法还在组字时，Esc 可能先取消组字。屏幕工具栏的 Esc 用于发送按键，不能代替实体 Esc 释放指针。触控板自测里的 Esc 只释放自测窗口的指针。</p></section>
       <aside><a href="../../#android">查看应用导览 ↗</a>
       <a href="https://github.com/qing-yi-5427/hu-remote#readme">应用说明 ↗</a></aside>
     </article>
-    <aside class="downloads" aria-label="下载"><strong>Hu Remote v0.3.2</strong>
-      <a href="https://github.com/qing-yi-5427/hu-remote/releases/download/v0.3.2/hu-remote.exe">Windows x64 ↓</a><a href="https://github.com/qing-yi-5427/hu-remote/releases/download/v0.3.2/hu-android-0.3.2.apk">Android 11+ ↓</a>
-      <a href="https://github.com/qing-yi-5427/hu-remote/releases/download/v0.3.2/SHA256SUMS.txt">SHA-256 ↗</a>
+    <aside class="downloads" aria-label="下载"><strong>Hu Remote v0.3.3</strong>
+      <a href="https://github.com/qing-yi-5427/hu-remote/releases/download/v0.3.3/hu-remote.exe">Windows x64 ↓</a><a href="https://github.com/qing-yi-5427/hu-remote/releases/download/v0.3.3/hu-android-0.3.3.apk">Android 11+ ↓</a>
+      <a href="https://github.com/qing-yi-5427/hu-remote/releases/download/v0.3.3/SHA256SUMS.txt">SHA-256 ↗</a>
     </aside>
     <h2>其他指南</h2>
     <ul><li><a href="../android-to-mac/"><strong>用 Android 手机或平板连接 Mac</strong><span aria-hidden="true">↗</span></a></li>
